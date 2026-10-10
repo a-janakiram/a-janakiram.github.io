@@ -1,24 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute } from '@tanstack/react-router';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Menu, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { LoadingScreen, Cursor, SmoothMotion } from '@/components/portfolio/Motion';
+import { ContactActions } from '@/components/portfolio/ContactActions';
+const HeroScene = lazy(() => import('@/components/portfolio/HeroScene'));
+const Sections = lazy(() => import('@/components/portfolio/Sections'));
+export const Route = createFileRoute('/')({
+ head: () => ({ meta: [
+  { title: 'Janakiram — Software Engineer · Applications & Systems' },
+  { name: 'description', content: 'Janakiram is a software engineer in Chennai building modern applications and resilient cloud systems with Angular, TypeScript, Node.js, and AWS.' },
+  { property: 'og:title', content: 'Janakiram — Engineering Ideas into Scalable Digital Systems' },
+  { property: 'og:description', content: 'Explore enterprise applications, resumable cloud exports, distributed calculation workflows, and the engineering decisions behind them.' },
+  { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+ ] }), component: Portfolio,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+function Portfolio() {
+ const [mounted,setMounted] = useState(false); const [lower,setLower] = useState(false); const [menu,setMenu] = useState(false); const [active,setActive] = useState('home'); const sentinel = useRef<HTMLDivElement>(null);
+ useEffect(() => { setMounted(true); const el = sentinel.current; if (!el) return; const observer = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { setLower(true); observer.disconnect(); } }, { rootMargin: '500px' }); observer.observe(el); const timeout = setTimeout(() => setLower(true), 2200); return () => {observer.disconnect();clearTimeout(timeout);}; }, []);
+ useEffect(() => { if (!lower) return; const observer = new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)setActive(entry.target.id);},{rootMargin:'-20% 0px -65% 0px'});const timer=setTimeout(()=>document.querySelectorAll('section[id]').forEach(el=>observer.observe(el)),300);return()=>{clearTimeout(timer);observer.disconnect();}; }, [lower]);
+ useEffect(() => { const key = (e: KeyboardEvent) => { if(e.key === 'Escape')setMenu(false); }; window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key); }, []);
+ const links = [['Work','work'],['Experience','experience'],['Skills','skills'],['About','about']];
+ return <><a className="skip-link" href="#main">Skip to content</a><LoadingScreen /><Cursor /><SmoothMotion /><header className="site-header"><a href="#home" className="wordmark" aria-label="Janakiram home"><Braces />JANAKIRAM<span>.</span></a><nav className={menu ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">{links.map(([label,id])=><a key={id} href={`#${id}`} className={active === id ? 'active' : ''} onClick={()=>{setLower(true);setMenu(false);}}>{label}</a>)}<a href="#contact" className="nav-contact" onClick={()=>{setLower(true);setMenu(false);}}>Let’s talk <ArrowUpRight /></a></nav><Button variant="ghost" size="icon" className="menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu ? <X /> : <Menu />}</Button></header><main id="main"><section className="hero" id="home"><div className="hero-grid-bg" aria-hidden="true" /><div className="hero-art" aria-hidden="true">{mounted && <Suspense fallback={null}><HeroScene /></Suspense>}<span className="object-label object-label-top">FORM FOLLOWS FUNCTION</span><span className="object-label object-label-bottom"><span className="small-dot" /> THE SYSTEM, CONNECTED</span></div><div className="hero-content"><div className="hero-eyebrow"><span className="small-dot" /> SOFTWARE ENGINEER <span className="eyebrow-divider" /> CHENNAI, INDIA</div><h1>Engineering ideas<br />into <span className="hero-accent">scalable</span><br /><span className="hero-accent">digital systems.</span></h1><p className="hero-subtitle">Building resilient digital systems, scalable applications,<br className="desktop-break" /> and experiences that move at the speed of ideas.</p><div className="hero-actions"><Button asChild size="lg" variant="default"><a href="#work" onClick={()=>setLower(true)}>View My Work <ArrowUpRight /></a></Button><ContactActions resumeOnly compact /></div><a className="hero-connect" href="#contact" onClick={()=>setLower(true)}>Let’s Connect <ArrowRight /></a></div><div className="hero-bottom"><a href="#about" className="scroll-link" onClick={()=>setLower(true)}><span className="scroll-icon"><ArrowDown /></span>SCROLL TO EXPLORE</a><span className="availability"><span className="small-dot" /> Open to meaningful opportunities</span></div></section><div className="stack-strip"><div className="stack-strip-inner"><span>I build modern web applications and resilient backend systems with</span><strong>Angular<span>/</span>TypeScript<span>/</span>Node.js<span>/</span>AWS</strong></div></div><div ref={sentinel} className="section-sentinel" />{lower && <Suspense fallback={<div className="section-loading" aria-label="Loading portfolio" />}><Sections /></Suspense>}</main></>;
 }
