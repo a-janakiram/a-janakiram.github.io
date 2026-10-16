@@ -2,5 +2,7 @@
   "email": null,
   "linkedin": null,
   "github": null,
-  "resume": null
+  "resume": null,
+  "profileImage": "/profile-placeholder.jpg",
+  "profileAlt": "Illustrative portrait placeholder; replace it with your own photo."
 }

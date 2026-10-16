@@ -27,7 +27,7 @@ export function Cursor() {
   const move = (event: PointerEvent) => {
    const target = event.target instanceof Element ? event.target.closest<HTMLElement>('a, button, summary, [data-cursor]') : null;
    cursor.style.opacity = '1'; cursor.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
-   cursor.dataset.active = target ? 'true' : 'false'; cursor.dataset.explore = target?.closest('[data-cursor="explore"]') ? 'true' : 'false';
+    cursor.dataset['active'] = target ? 'true' : 'false'; cursor.dataset['explore'] = target?.closest('[data-cursor="explore"]') ? 'true' : 'false';
    const next = target?.matches('a') ? target : null;
    if (next !== magnetic) reset();
    if (next) { magnetic = next; const box = next.getBoundingClientRect(); next.style.transform = `translate(${(event.clientX - box.left - box.width / 2) * 0.06}px, ${(event.clientY - box.top - box.height / 2) * 0.08}px)`; }
