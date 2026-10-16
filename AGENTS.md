@@ -9,6 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep portfolio content in typed data modules and contact/resume destinations in a public JSON configuration so updates do not require layout changes.
-- Lazy-load the abstract R3F sculpture behind a client mount gate and lower content behind intersection observation to keep initial rendering lightweight.
-- Use global semantic CSS tokens for all presentation and read the same tokens into the 3D palette to maintain a coherent visual system.
+- Keep portfolio content in typed data modules (`src/data/`, including `profile.ts` for the photo) and contact/resume destinations in a public JSON configuration so updates do not require layout changes.
+- Lazy-load the R3F developer-workspace scene (`HeroScene`) behind `HeroVisual`, which gates it on viewport, pointer, reduced-motion and WebGL support and keeps a static SVG fallback; lower content loads behind intersection observation to keep initial rendering lightweight.
+- Use global semantic CSS tokens (light in `:root`, dark in `.dark`) for all presentation and read the same tokens (`--scene-*`) into the 3D palette to maintain a coherent visual system.
+- Use `<Parallax>` (transform-only, disabled on small screens and for reduced motion) for scroll depth; do not add scroll-jacking or smooth-scroll libraries.

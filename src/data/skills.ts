@@ -1,14 +1,15 @@
 export const skillGroups = [
- { name: 'Frontend', technologies: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SCSS', 'Tailwind CSS', 'Figma'] },
- { name: 'Cloud & Backend', technologies: ['Node.js', 'Express.js', 'Strapi', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'S3', 'EventBridge', 'CloudWatch'] },
- { name: 'Architecture', technologies: ['REST APIs', 'AWS CDK', 'CloudFormation'] },
- { name: 'Testing', technologies: ['Jest'] },
- { name: 'Security', technologies: ['Keycloak', 'Cookiebot'] },
- { name: 'Tools', technologies: ['Git', 'GitLab', 'GitHub', 'GitHub Copilot', 'Agile/Scrum', 'Google Tag Manager', 'Google Analytics'] },
+  { name: 'Frontend', summary: 'The parts people see and click.', technologies: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SCSS', 'Tailwind CSS', 'Figma'] },
+  { name: 'Cloud & Backend', summary: 'The services that store, process, and deliver data.', technologies: ['Node.js', 'Express.js', 'Strapi', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'S3', 'EventBridge', 'CloudWatch'] },
+  { name: 'Architecture', summary: 'How the pieces are connected and deployed.', technologies: ['REST APIs', 'AWS CDK', 'CloudFormation'] },
+  { name: 'Testing', summary: 'Checking that things keep working as they change.', technologies: ['Jest'] },
+  { name: 'Security', summary: 'Sign-in and privacy consent.', technologies: ['Keycloak', 'Cookiebot'] },
+  { name: 'Tools', summary: 'Everyday collaboration, tracking, and analytics.', technologies: ['Git', 'GitLab', 'GitHub', 'GitHub Copilot', 'Agile/Scrum', 'Google Tag Manager', 'Google Analytics'] },
 ];
+
 export const principles = [
- { title: 'Build for scale.', text: 'Design for growth in usage, not just today’s load.', icon: 'scale' },
- { title: 'Failure is a state.', text: 'Handle partial failures deliberately. Don’t let them become unexpected behavior.', icon: 'failure' },
- { title: 'Measure, then optimize.', text: 'Use logs, metrics, and tests. Not guesswork.', icon: 'measure' },
- { title: 'Simplicity wins.', text: 'Complex systems should still feel simple to the user.', icon: 'simple' },
+  { title: 'Plan for growth.', text: 'Build for the people who will use it next year, not only today.', icon: 'scale' },
+  { title: 'Expect things to go wrong.', text: 'Decide in advance what happens when something fails, so people get a clear answer instead of a surprise.', icon: 'failure' },
+  { title: 'Check, don’t guess.', text: 'Logs, metrics, and tests show what is really happening before anything gets changed.', icon: 'measure' },
+  { title: 'Keep it simple for people.', text: 'However complicated the system underneath, using it should feel easy.', icon: 'simple' },
 ];

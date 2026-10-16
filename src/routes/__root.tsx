@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { themeInitScript } from "../lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -79,14 +80,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Janakiram — Software Engineer" },
-      { name: "description", content: "Software engineering, thoughtful applications, and resilient cloud systems." },
+      { name: "description", content: "Software engineering, friendly applications, and dependable cloud systems." },
       { name: "author", content: "Janakiram" },
+      { name: "color-scheme", content: "light dark" },
       { property: "og:title", content: "Janakiram — Software Engineer" },
-      { property: "og:description", content: "Software engineering, thoughtful applications, and resilient cloud systems." },
+      { property: "og:description", content: "Software engineering, friendly applications, and dependable cloud systems." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
 
     ],
+    scripts: [{ children: themeInitScript }],
     links: [
       {
         rel: "stylesheet",
@@ -106,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

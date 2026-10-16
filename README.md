@@ -207,3 +207,15 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Customising the site
+
+**Profile photo.** The photo is configured in one place: [`src/data/profile.ts`](src/data/profile.ts) (`profile.photo`). The current image is a placeholder at `public/images/profile-placeholder.svg`. To replace it, add your photo to `public/images/` (portrait, 4:5 ratio, about 800 × 1000 px, WebP or JPG, ideally under 150 KB), then change `src`, `alt`, `width`, and `height` in `profile.photo`. The frame crops to 4:5 with `object-fit: cover` and never stretches the image; use `objectPosition` to choose which part stays visible.
+
+**Contact and resume links.** `public/portfolio-config.json` (email, LinkedIn, GitHub, resume).
+
+**Copy.** Projects, experience, skills, and education live in `src/data/`.
+
+**Themes.** Light and dark colours are CSS variables in `src/styles.css` (`:root` for light, `.dark` for dark). The 3D scene reads the `--scene-*` variables. The choice is saved in `localStorage` under `theme`; an inline script in `src/routes/__root.tsx` applies it before first paint.
+
+**Motion.** Parallax is driven by `src/lib/scroll-effects.ts` through the `<Parallax>` component. It is disabled below 900 px and for `prefers-reduced-motion`. The 3D hero (`HeroScene.tsx`) only loads on wide, fine-pointer devices that support WebGL; everywhere else the static illustration in `HeroVisual.tsx` is used.
