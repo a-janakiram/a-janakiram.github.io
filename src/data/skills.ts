@@ -5,6 +5,8 @@ export const skillGroups = [
   { name: 'Testing', summary: 'Checking that things keep working as they change.', technologies: ['Jest'] },
   { name: 'Security', summary: 'Sign-in and privacy consent.', technologies: ['Keycloak', 'Cookiebot'] },
   { name: 'Tools', summary: 'Everyday collaboration, tracking, and analytics.', technologies: ['Git', 'GitLab', 'GitHub', 'GitHub Copilot', 'Agile/Scrum', 'Google Tag Manager', 'Google Analytics'] },
+  { name: 'AI-assisted development', summary: 'Building faster with AI pair programmers and prompt-driven tools.', technologies: ['Vibe coding', 'GitHub Copilot', 'Prompt-driven development'] },
+  { name: 'Multilingual apps', summary: 'Products that speak their users’ language, so one application can serve people across languages and regions.', technologies: ['Multilingual application development'] },
 ];
 
 export const principles = [

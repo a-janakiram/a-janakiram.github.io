@@ -48,8 +48,8 @@ describe('Theme handling', () => {
 
 describe('Profile photo configuration', () => {
   it('provides a source, alt text, and a portrait aspect ratio', () => {
-    expect(profile.photo.src).toMatch(/^\/images\//);
-    expect(profile.photo.alt.length).toBeGreaterThan(10);
-    expect(profile.photo.height).toBeGreaterThan(profile.photo.width);
+    expect(profile.about.src).toMatch(/^\/images\//);
+    expect(profile.about.alt.length).toBeGreaterThan(10);
+    expect(profile.about.height).toBeGreaterThan(profile.about.width);
   });
 });

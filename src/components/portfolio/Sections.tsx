@@ -1,13 +1,17 @@
-import { useState, type ReactNode } from 'react';
-import { Activity, ArrowRight, ArrowUpRight, Braces, Check, ChevronDown, CircleDot, Cloud, Code2, GitBranch, Layers, Lightbulb, ShieldCheck, Sparkles, Terminal, TrendingUp, Workflow, X, LifeBuoy } from 'lucide-react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Activity, ArrowRight, ArrowUpRight, Bot, Braces, Check, ChevronDown, CircleDot, Cloud, Code2, GitBranch, Languages, Layers, Lightbulb, MessageSquareText, Rocket, ShieldCheck, Sparkles, Terminal, TrendingUp, UserCheck, Users, Workflow, X, LifeBuoy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { projects, impactMetrics, type Project } from '@/data/projects';
-import { experience, journey } from '@/data/experience';
+import { experience } from '@/data/experience';
 import { skillGroups, principles } from '@/data/skills';
 import { education, languages } from '@/data/education';
+import { aiSection } from '@/data/ai';
 import { profile } from '@/data/profile';
-import { Counter, Parallax, Reveal } from './Motion';
+import { Counter, Parallax, Reveal, Tilt, useScatter } from './Motion';
+import { CodeLinesArt, ContourArt, DotGridArt, HorizonArt } from './SectionArt';
+import { WorkspaceVisual } from './WorkspaceVisual';
+import { SlideText } from './SlideText';
 import { ContactActions } from './ContactActions';
 
 function Label({ number, children }: { number: string; children: ReactNode }) {
@@ -127,55 +131,54 @@ function ProjectVisual({ project }: { project: Project }) {
   );
 }
 
+type Chip = { angle: number; speed: number; max: number; size?: 'lg' | 'sm'; text?: string; icon?: ReactNode };
+
+const chips: Chip[] = [
+  { angle: -145, speed: 0.1, max: 34, size: 'sm', icon: <Bot /> },
+  { angle: -98, speed: -0.08, max: 30, icon: <Code2 /> },
+  { angle: -48, speed: 0.12, max: 36, size: 'sm', text: '</>' },
+  { angle: 2, speed: -0.1, max: 30, size: 'lg', icon: <Terminal /> },
+  { angle: 52, speed: 0.08, max: 28, size: 'sm', icon: <Sparkles /> },
+  { angle: 122, speed: -0.07, max: 26, size: 'sm', text: '{ }' },
+  { angle: 172, speed: 0.11, max: 34, icon: <Lightbulb /> },
+];
+
+// A cut-out portrait that melts into the page: no frame and no lines. Small icons sit on an ellipse around it and
+// scatter outward (--so) as the About section scrolls away.
 function Portrait() {
-  const { photo } = profile;
+  const photo = profile.about;
+  const root = useRef<HTMLDivElement>(null);
+  useScatter(root);
   return (
-    <div className="portrait">
-      <Parallax className="portrait-deco deco-code" speed={0.12} max={40}>
-        <span className="deco-chip">
-          <Code2 />
-        </span>
-      </Parallax>
-      <Parallax className="portrait-deco deco-idea" speed={-0.08} max={30}>
-        <span className="deco-chip">
-          <Lightbulb />
-        </span>
-      </Parallax>
-      <Parallax className="portrait-deco deco-terminal" speed={0.07} max={30}>
-        <span className="deco-chip">
-          <Terminal />
-        </span>
-      </Parallax>
-      <Parallax className="portrait-deco deco-spark" speed={-0.12} max={36}>
-        <span className="deco-chip deco-chip-sm">
-          <Sparkles />
-        </span>
-      </Parallax>
-      <Parallax className="portrait-stack" speed={0.03} max={22}>
-        <div className="portrait-backplate" aria-hidden="true" />
-        <figure className="portrait-frame">
-          <div className="portrait-image">
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-              decoding="async"
-              style={{ objectPosition: photo.objectPosition }}
-            />
+    <div className="portrait" ref={root}>
+      <div className="portrait-glow" aria-hidden="true" />
+      {chips.map(({ angle, speed, max, size, text, icon }) => {
+        const rad = (angle * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+        return (
+          <div key={angle} className="orbit-item" style={{ left: `${(50 + cos * 56).toFixed(1)}%`, top: `${(50 + sin * 52).toFixed(1)}%` }} aria-hidden="true">
+            <Parallax speed={speed} max={max}>
+              <span className="scatter" style={{ '--dx': `${Math.round(cos * 520)}px`, '--dy': `${Math.round(sin * 520)}px`, '--rot': `${angle > 0 ? 30 : -30}deg` } as CSSProperties}>
+                <span className={`deco-chip ${size === 'lg' ? 'deco-chip-lg' : ''} ${size === 'sm' ? 'deco-chip-sm' : ''} ${text ? 'deco-chip-text' : ''}`}>{text ?? icon}</span>
+              </span>
+            </Parallax>
           </div>
-        </figure>
+        );
+      })}
+      <Parallax className="portrait-figure" speed={0.03} max={22}>
+        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" style={{ objectPosition: photo.objectPosition }} />
       </Parallax>
     </div>
   );
 }
+const pillarIcons: Record<string, typeof Rocket> = { rocket: Rocket, pair: Users, prompt: MessageSquareText, judgement: UserCheck };
 
 export default function Sections() {
   const [skill, setSkill] = useState(0);
   const [selected, setSelected] = useState<Project | null>(null);
   const principleIcons = [TrendingUp, LifeBuoy, Activity, Sparkles];
-  const skillIcons = [Code2, Cloud, GitBranch, Check, ShieldCheck, Braces];
+  const skillIcons = [Code2, Cloud, GitBranch, Check, ShieldCheck, Braces, Bot, Languages];
   const activeGroup = skillGroups[skill];
 
   return (
@@ -188,35 +191,24 @@ export default function Sections() {
             </Reveal>
             <Reveal delay={0.1} className="about-copy">
               <Label number="01">ABOUT ME</Label>
-              <h2>
-                Hi, I’m Janakiram.
-                <br />
-                <span className="text-muted-foreground">I like making complicated things feel simple.</span>
-              </h2>
+              <SlideText as="h2" when="view" segments={[{ text: 'I came to software\nthe long way round.' }]} />
               <p className="editorial-copy">
-                I’m a software engineer in Chennai. I build the screens people use and the cloud services behind them, so everyday tasks <span>like finding the right product, exporting a report, or tracking company assets</span> just work.
+                I started in mechanical engineering and worked in customer operations before moving into software. That path taught me to <span>care about how things behave when people depend on them.</span>
               </p>
-              <p className="body-copy">
-                I started in mechanical engineering, then worked in quality control, maintenance, and customer operations before moving into software. That path taught me to care about how things behave when people actually depend on them.
-              </p>
-              <div className="about-caption">
-                <span className="small-dot" /> Based in Chennai · Tamil and English
-              </div>
+              <p className="body-copy">I also build multilingual applications, so one product can serve people in different languages.</p>
             </Reveal>
           </div>
         </div>
       </section>
-
-      <section className="section section-alt work-section" id="work">
+      <section className="section section-alt has-art work-section" id="work">
+        <Parallax className="art-slot art-work" speed={0.06} max={80}>
+          <ContourArt />
+        </Parallax>
         <div className="section-inner">
           <Reveal>
             <Label number="02">SELECTED WORK</Label>
             <div className="section-heading">
-              <h2>
-                Software people rely on,
-                <br />
-                <span className="text-muted-foreground">in the real world.</span>
-              </h2>
+              <SlideText as="h2" when="view" segments={[{ text: 'Software people rely on,\n' }, { text: 'in the real world.', className: 'text-muted-foreground' }]} />
               <p className="section-intro">Each story starts with the problem people had, then shows what I built and what changed.</p>
             </div>
           </Reveal>
@@ -225,8 +217,8 @@ export default function Sections() {
               const closesOddRow = i === projects.length - 1 && (projects.length - 1) % 2 === 1;
               const wide = project.featured || closesOddRow;
               return (
-                <Reveal key={project.id} className={wide ? 'featured-project' : ''} delay={(i % 2) * 0.08}>
-                  <article className={`project-card ${wide ? 'featured' : ''} ${closesOddRow ? 'wide-start' : ''}`} data-cursor="explore">
+                <Reveal key={project.id} className={wide ? 'featured-project' : ''} delay={(i % 2) * 0.08} rise={40}>
+                  <Tilt className={`project-card ${wide ? 'featured' : ''} ${closesOddRow ? 'wide-start' : ''}`}>
                     <Button variant="ghost" className="project-open" aria-label={`Read the story: ${project.title}`} onClick={() => setSelected(project)}>
                       <ProjectVisual project={project} />
                       <div className="project-info">
@@ -249,24 +241,23 @@ export default function Sections() {
                         </span>
                       </div>
                     </Button>
-                  </article>
-              </Reveal>
+                  </Tilt>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      <section className="section impact-section" id="impact">
+      <section className="section has-art impact-section" id="impact">
+        <Parallax className="art-slot art-impact" speed={0.05} max={60}>
+          <DotGridArt />
+        </Parallax>
         <div className="section-inner">
           <Reveal>
             <Label number="03">RESULTS</Label>
             <div className="section-heading">
-              <h2>
-                Not just shipped.
-                <br />
-                <span className="text-muted-foreground">Made a difference.</span>
-              </h2>
+              <SlideText as="h2" when="view" segments={[{ text: 'Not just shipped.\n' }, { text: 'Made a difference.', className: 'text-muted-foreground' }]} />
               <p className="section-intro">Figures from the projects above.</p>
             </div>
           </Reveal>
@@ -291,11 +282,7 @@ export default function Sections() {
           <Reveal>
             <Label number="04">HOW I WORK</Label>
             <div className="section-heading">
-              <h2>
-                Good software starts
-                <br />
-                with better questions.
-              </h2>
+              <SlideText as="h2" when="view" segments={[{ text: 'Good software starts\n' }, { text: 'with better questions.' }]} />
               <p className="section-intro">Four habits I come back to whenever a problem gets complicated.</p>
             </div>
           </Reveal>
@@ -325,11 +312,7 @@ export default function Sections() {
           <Reveal>
             <Label number="05">THE TOOLKIT</Label>
             <div className="section-heading">
-              <h2>
-                Tools, grouped by
-                <br />
-                <span className="text-muted-foreground">what they help me do.</span>
-              </h2>
+              <SlideText as="h2" when="view" segments={[{ text: 'Tools, grouped by\n' }, { text: 'what they help me do.', className: 'text-muted-foreground' }]} />
               <p className="section-intro">Pick a group to see what it covers and the tools I use for it.</p>
             </div>
           </Reveal>
@@ -371,26 +354,44 @@ export default function Sections() {
         </div>
       </section>
 
-      <section className="section section-alt journey-section" id="journey">
+      <section className="section has-art ai-section" id="ai">
+        <Parallax className="art-slot art-ai" speed={0.07} max={70}>
+          <CodeLinesArt />
+        </Parallax>
         <div className="section-inner">
-          <Reveal>
-            <Label number="06">MY PATH</Label>
-            <h2>
-              Different beginnings.
-              <br />
-              <span className="text-muted-foreground">One habit: understand it, then improve it.</span>
-            </h2>
-          </Reveal>
-          <Reveal>
-            <ol className="journey-track">
-              {journey.map((step, i) => (
-                <li className={`journey-step ${i === journey.length - 1 ? 'journey-current' : ''}`} key={step}>
-                  <span className="journey-dot" />
-                  <span className="journey-label">{step}</span>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+          <div className="ai-grid">
+            <Reveal className="ai-copy">
+              <Label number="06">AI-ASSISTED DEVELOPMENT</Label>
+              <SlideText as="h2" when="view" segments={[{ text: aiSection.title }]} />
+              <p className="editorial-copy">{aiSection.intro}</p>
+              <div className="ai-tools">
+                {aiSection.tools.map((tool) => (
+                  <span key={tool}>
+                    <Sparkles /> {tool}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal delay={0.1} className="ai-visual">
+              <WorkspaceVisual />
+            </Reveal>
+          </div>
+          <div className="ai-pillars">
+            {aiSection.pillars.map((pillar, i) => {
+              const Icon = pillarIcons[pillar.icon] ?? Rocket;
+              return (
+                <Reveal key={pillar.title} delay={i * 0.06} rise={32}>
+                  <Tilt className="ai-card">
+                    <span className="principle-icon">
+                      <Icon />
+                    </span>
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.text}</p>
+                  </Tilt>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -399,11 +400,7 @@ export default function Sections() {
           <Reveal>
             <Label number="07">EXPERIENCE</Label>
             <div className="section-heading">
-              <h2>
-                Every chapter
-                <br />
-                <span className="text-muted-foreground">added a new perspective.</span>
-              </h2>
+              <SlideText as="h2" when="view" segments={[{ text: 'Every chapter\n' }, { text: 'added a new perspective.', className: 'text-muted-foreground' }]} />
               <p className="section-intro">Open a role to read what I worked on.</p>
             </div>
           </Reveal>
@@ -412,7 +409,6 @@ export default function Sections() {
               <Reveal key={role.company}>
                 <details className="experience-row" open={i === 0}>
                   <summary>
-                    <span className="experience-date">{role.dates}</span>
                     <span className="experience-title">
                       <strong>{role.role}</strong>
                       <span>{role.company}</span>
@@ -433,7 +429,7 @@ export default function Sections() {
                 <span className="eyebrow">Where it began</span>
                 <h3>{education.degree}</h3>
                 <p>
-                  {education.institution} · {education.years}
+                  {education.institution}
                 </p>
               </div>
               <div className="languages">
@@ -454,26 +450,21 @@ export default function Sections() {
             <span className="statement-mark">
               <Braces />
             </span>
-            <h2>
-              I don’t just build features.
-              <br />
-              <span>I build software people can rely on.</span>
-            </h2>
+            <SlideText as="h2" when="view" segments={[{ text: 'I don’t just build features.\n' }, { text: 'I build software people can rely on.', className: 'statement-accent' }]} />
             <p>Curiosity brought me here, and learning keeps me going. There’s always a better question to ask, and something worth building.</p>
           </Reveal>
         </div>
       </section>
 
-      <section className="section contact-section" id="contact">
+      <section className="section has-art contact-section" id="contact">
+        <Parallax className="art-slot art-contact" speed={0.05} max={50}>
+          <HorizonArt />
+        </Parallax>
         <div className="section-inner">
           <Reveal>
             <Label number="08">SAY HELLO</Label>
             <div className="contact-heading">
-              <h2>
-                Have a problem worth solving?
-                <br />
-                <span className="text-muted-foreground">Let’s talk.</span>
-              </h2>
+              <SlideText as="h2" when="view" segments={[{ text: 'Have a problem worth solving?\n' }, { text: 'Let’s talk.', className: 'text-muted-foreground' }]} />
               <ArrowUpRight />
             </div>
             <p className="contact-copy">Whether you’re hiring, planning a project, or just curious about my work, I’d love to hear from you.</p>
@@ -497,6 +488,7 @@ export default function Sections() {
                 ['About', 'about'],
                 ['Work', 'work'],
                 ['Toolkit', 'skills'],
+                ['AI', 'ai'],
                 ['Experience', 'experience'],
                 ['Contact', 'contact'],
               ].map(([label, id]) => (

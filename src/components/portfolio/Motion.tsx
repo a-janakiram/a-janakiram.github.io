@@ -1,19 +1,54 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { registerParallaxLayer, subscribeScrollProgress } from '@/lib/scroll-effects';
 
-export function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({ children, className = '', delay = 0, rise = 24 }: { children: ReactNode; className?: string; delay?: number; rise?: number }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduce ? false : { opacity: 0, y: rise, scale: rise > 24 ? 0.97 : 1 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
+  );
+}
+
+// Card that leans toward the pointer and lights up where it is hovered. All values are written as CSS variables
+// (--tx/--ty for tilt, --mx/--my for the glare) so React never re-renders while the pointer moves.
+export function Tilt({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const frame = useRef(0);
+  const interactive = () => window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onMove = (event: ReactPointerEvent<HTMLElement>) => {
+    const el = ref.current;
+    if (!el || !interactive()) return;
+    const { clientX, clientY } = event;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const box = el.getBoundingClientRect();
+      const px = (clientX - box.left) / box.width;
+      const py = (clientY - box.top) / box.height;
+      el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      el.style.setProperty('--tx', ((px - 0.5) * 2).toFixed(3));
+      el.style.setProperty('--ty', ((py - 0.5) * 2).toFixed(3));
+    });
+  };
+  const onLeave = () => {
+    cancelAnimationFrame(frame.current);
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty('--tx', '0');
+    el.style.setProperty('--ty', '0');
+  };
+  return (
+    <article ref={ref} className={`tilt ${className}`} data-cursor="explore" onPointerMove={onMove} onPointerLeave={onLeave}>
+      {children}
+    </article>
   );
 }
 
@@ -52,6 +87,39 @@ export function AmbientBackground() {
       <span ref={second} className="ambient-glow ambient-glow-b" />
     </div>
   );
+}
+
+// Writes --so (0 → 1) on the element as the section containing it scrolls out of view, so children can scatter outward.
+export function useScatter(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const section = el.closest('section') ?? el;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (reduce.matches) {
+        el.style.setProperty('--so', '0');
+        return;
+      }
+      const viewport = window.innerHeight;
+      const raw = (viewport * 0.8 - section.getBoundingClientRect().bottom) / (viewport * 0.55);
+      const p = Math.min(Math.max(raw, 0), 1);
+      el.style.setProperty('--so', (1 - (1 - p) * (1 - p)).toFixed(3));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [ref]);
 }
 
 export function Cursor() {

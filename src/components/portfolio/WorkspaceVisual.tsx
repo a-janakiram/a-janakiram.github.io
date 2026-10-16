@@ -85,16 +85,21 @@ export function WorkspaceIllustration() {
         <rect x="196" y="334" width="92" height="8" rx="4" className="ws-alt" />
         <rect x="178" y="354" width="50" height="8" rx="4" className="ws-accent" />
       </g>
+      <g className="ws-float-c">
+        <path d="M300 96 l7 21 21 7 -21 7 -7 21 -7 -21 -21 -7 21 -7z" className="ws-violet" />
+        <path d="M352 150 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" className="ws-alt" />
+      </g>
     </svg>
   );
 }
 
-export function HeroVisual() {
+export function WorkspaceVisual() {
   const host = useRef<HTMLDivElement>(null);
   const [wants3d, setWants3d] = useState(false);
+  const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia('(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -112,15 +117,26 @@ export function HeroVisual() {
   useEffect(() => {
     const el = host.current;
     if (!el) return;
+    // The scene sits far down the page: start loading shortly before it scrolls into view, and pause it when it leaves.
+    const preload = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        setNear(true);
+        preload.disconnect();
+      }
+    }, { rootMargin: '700px 0px' });
     const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)));
+    preload.observe(el);
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      preload.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return (
-    <div ref={host} className="hero-visual" data-ready={ready && !failed} data-paused={!inView}>
+    <div ref={host} className="workspace-visual" data-ready={ready && !failed} data-paused={!inView}>
       <WorkspaceIllustration />
-      {wants3d && !failed && (
+      {wants3d && near && !failed && (
         <SceneBoundary onError={() => setFailed(true)}>
           <Suspense fallback={null}>
             <HeroScene active={inView} onReady={() => setReady(true)} onError={() => setFailed(true)} />

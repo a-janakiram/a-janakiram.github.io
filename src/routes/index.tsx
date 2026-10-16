@@ -1,20 +1,23 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Menu, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Braces, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { AmbientBackground, Cursor, Parallax } from '@/components/portfolio/Motion';
+import { AmbientBackground, Cursor } from '@/components/portfolio/Motion';
 import { ContactActions } from '@/components/portfolio/ContactActions';
-import { HeroVisual } from '@/components/portfolio/HeroVisual';
+import { HeroStage } from '@/components/portfolio/HeroStage';
+import { Glyphs, HeroCore } from '@/components/portfolio/HeroCore';
 import { ThemeToggle } from '@/components/portfolio/ThemeToggle';
+import { SlideText } from '@/components/portfolio/SlideText';
+import { INTRO_MS, Loader } from '@/components/portfolio/Loader';
 const Sections = lazy(() => import('@/components/portfolio/Sections'));
 
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'Janakiram — Software Engineer in Chennai' },
-      { name: 'description', content: 'Janakiram is a software engineer in Chennai who builds friendly web applications and dependable cloud services with Angular, TypeScript, Node.js, and AWS.' },
+      { title: 'Janakiram — Full-Stack Software Engineer in Chennai' },
+      { name: 'description', content: 'Janakiram is a full-stack software engineer in Chennai who builds friendly, dependable web applications with Angular, TypeScript, Node.js, and AI-assisted development.' },
       { property: 'og:title', content: 'Janakiram — Software that makes complicated things feel simple' },
-      { property: 'og:description', content: 'Meet Janakiram and explore the enterprise applications, cloud exports, and workflows he has built for real teams.' },
+      { property: 'og:description', content: 'Meet Janakiram and explore the enterprise applications and workflows he has built for real teams.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
@@ -26,6 +29,7 @@ const links = [
   ['About', 'about'],
   ['Work', 'work'],
   ['Toolkit', 'skills'],
+  ['AI', 'ai'],
   ['Experience', 'experience'],
 ];
 
@@ -82,13 +86,12 @@ function Portfolio() {
     setLower(true);
     setMenu(false);
   };
-
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <AmbientBackground />
+      <Loader />
       <Cursor />
       <header className="site-header">
         <a href="#home" className="wordmark" aria-label="Janakiram home">
@@ -113,52 +116,40 @@ function Portfolio() {
         </div>
       </header>
       <main id="main">
+        <div className="hero-track">
         <section className="hero" id="home">
-          <div className="hero-bg" aria-hidden="true">
-            <Parallax className="hero-layer hero-layer-grid" speed={0.04} max={50}>
-              <div className="hero-grid" />
-            </Parallax>
-            <Parallax className="hero-layer hero-layer-orb-a" speed={0.1} max={90}>
-              <div className="hero-orb" />
-            </Parallax>
-            <Parallax className="hero-layer hero-layer-orb-b" speed={-0.06} max={60}>
-              <div className="hero-orb hero-orb-alt" />
-            </Parallax>
-            <Parallax className="hero-layer hero-shape-a" speed={0.14} max={60}>
-              <span className="float-shape shape-ring" />
-            </Parallax>
-            <Parallax className="hero-layer hero-shape-b" speed={-0.1} max={50}>
-              <span className="float-shape shape-plus" />
-            </Parallax>
-            <Parallax className="hero-layer hero-shape-c" speed={0.08} max={50}>
-              <span className="float-shape shape-square" />
-            </Parallax>
-          </div>
-          <div className="section-inner hero-inner">
-            <div className="hero-content">
-              <div className="hero-eyebrow">
-                <span className="small-dot" /> Hi, I’m Janakiram <span className="eyebrow-divider" /> Software engineer in Chennai
-              </div>
-              <h1>
-                Software that makes complicated things <span className="gradient-text">feel simple.</span>
-              </h1>
-              <p className="hero-subtitle">I build web applications and cloud services that help real teams find the right product, export their data, and get on with their day. Friendly on the surface, dependable underneath.</p>
-              <div className="hero-actions">
-                <Button asChild size="lg" variant="default">
-                  <a href="#work" onClick={() => setLower(true)}>
-                    See what I’ve built <ArrowUpRight />
-                  </a>
-                </Button>
-                <ContactActions resumeOnly compact />
-                <a className="hero-connect" href="#contact" onClick={() => setLower(true)}>
-                  Say hello <ArrowRight />
-                </a>
-              </div>
-              <span className="availability">
-                <span className="small-dot" /> Open to meaningful opportunities
-              </span>
+          <HeroStage>
+            <div className="stage-layer stage-sky" data-depth="0.04" aria-hidden="true" />
+            <div className="stage-layer stage-name" data-depth="0.26">
+              <SlideText as="h1" className="hero-name" by="char" step={55} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
             </div>
-            <HeroVisual />
+            <div className="stage-layer stage-core" data-depth="0.5" aria-hidden="true">
+              <HeroCore />
+            </div>
+            <div className="stage-layer stage-glyphs" data-depth="0.72" aria-hidden="true">
+              <Glyphs />
+            </div>
+          </HeroStage>
+          <div className="section-inner hero-content">
+            <div className="hero-eyebrow">
+              <span className="small-dot" /> Chennai, India <span className="eyebrow-divider" /> Open to meaningful opportunities
+            </div>
+            <SlideText
+              as="p"
+              className="hero-tagline"
+              delay={INTRO_MS + 700}
+              step={65}
+              segments={[{ text: 'Full-stack developer who makes complicated things ' }, { text: 'feel simple.', className: 'gradient-text' }]}
+            />
+            <p className="hero-subtitle">I build complete web applications, from the screens people use to the services that power them. Friendly on the surface, dependable underneath.</p>
+            <div className="hero-actions">
+              <Button asChild size="lg" variant="default">
+                <a href="#work" onClick={() => setLower(true)}>
+                  See what I’ve built <ArrowUpRight />
+                </a>
+              </Button>
+              <ContactActions resumeOnly compact />
+            </div>
           </div>
           <a href="#about" className="scroll-link" onClick={() => setLower(true)}>
             <span className="scroll-icon">
@@ -167,20 +158,24 @@ function Portfolio() {
             Scroll to explore
           </a>
         </section>
-        <div className="stack-strip">
-          <div className="section-inner stack-strip-inner">
-            <span>The tools I reach for most</span>
-            <strong>
-              Angular<span>/</span>TypeScript<span>/</span>Node.js<span>/</span>AWS
-            </strong>
-          </div>
         </div>
-        <div ref={sentinel} className="section-sentinel" />
-        {lower && (
-          <Suspense fallback={<div className="section-loading" aria-label="Loading portfolio" />}>
-            <Sections />
-          </Suspense>
-        )}
+        <div className="page-sheet">
+          <AmbientBackground />
+          <div className="stack-strip">
+            <div className="section-inner stack-strip-inner">
+              <span>The tools I reach for most</span>
+              <strong>
+                Angular<span>/</span>TypeScript<span>/</span>Node.js<span>/</span>AWS<span>/</span>AI-assisted
+              </strong>
+            </div>
+          </div>
+          <div ref={sentinel} className="section-sentinel" />
+          {lower && (
+            <Suspense fallback={<div className="section-loading" aria-label="Loading portfolio" />}>
+              <Sections />
+            </Suspense>
+          )}
+        </div>
       </main>
     </>
   );
