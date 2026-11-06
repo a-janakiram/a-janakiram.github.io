@@ -120,28 +120,29 @@ function Portfolio() {
         <div className="hero-sky" aria-hidden="true" />
         <section className="hero" id="home">
           <div className="section-inner hero-inner">
-            <div className="hero-rule" />
             <HeroIcons />
             <div className="portrait-slot hero-slot" data-portrait-slot="hero" aria-hidden="true" />
-            <div className="hero-copy">
-              <SlideText
-                as="p"
-                className="hero-subtitle"
-                delay={INTRO_MS + 700}
-                step={28}
-                segments={[{ text: 'I build complete web applications, from the screens people use to the services that power them. Friendly on the surface, dependable underneath.' }]}
-              />
-              <div className="hero-actions hero-rise">
-                <Button asChild size="lg" variant="default">
-                  <a href="#work" onClick={() => setLower(true)}>
-                    See what I’ve built <ArrowUpRight />
-                  </a>
-                </Button>
-                <ContactActions resumeOnly compact />
+            <div className="hero-stack">
+              <div className="hero-copy">
+                <SlideText
+                  as="p"
+                  className="hero-subtitle"
+                  delay={INTRO_MS + 700}
+                  step={28}
+                  segments={[{ text: 'I build complete web applications, from the screens people use to the services that power them. Friendly on the surface, dependable underneath.' }]}
+                />
+                <div className="hero-actions hero-rise">
+                  <Button asChild size="lg" variant="default">
+                    <a href="#work" onClick={() => setLower(true)}>
+                      See what I’ve built <ArrowUpRight />
+                    </a>
+                  </Button>
+                  <ContactActions resumeOnly compact />
+                </div>
               </div>
-            </div>
-            <div className="hero-title">
-              <SlideText as="h1" className="hero-name" by="char" step={70} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
+              <div className="hero-title">
+                <SlideText as="h1" className="hero-name" by="char" step={70} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
+              </div>
             </div>
           </div>
           <a href="#about" className="scroll-link hero-rise" onClick={() => setLower(true)}>

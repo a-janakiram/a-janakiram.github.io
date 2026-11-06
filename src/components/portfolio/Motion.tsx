@@ -19,7 +19,7 @@ export function Reveal({ children, className = '', delay = 0, rise = 24 }: { chi
 
 // Card that leans toward the pointer and lights up where it is hovered. All values are written as CSS variables
 // (--tx/--ty for tilt, --mx/--my for the glare) so React never re-renders while the pointer moves.
-export function Tilt({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Tilt({ children, className = '', openCursor = true }: { children: ReactNode; className?: string; openCursor?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const frame = useRef(0);
   const interactive = () => window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +46,7 @@ export function Tilt({ children, className = '' }: { children: ReactNode; classN
     el.style.setProperty('--ty', '0');
   };
   return (
-    <article ref={ref} className={`tilt ${className}`} data-cursor="explore" onPointerMove={onMove} onPointerLeave={onLeave}>
+    <article ref={ref} className={`tilt ${className}`} data-cursor={openCursor ? 'explore' : undefined} onPointerMove={onMove} onPointerLeave={onLeave}>
       {children}
     </article>
   );
@@ -170,7 +170,7 @@ export function Counter({ value, prefix = '', suffix = '' }: { value: number; pr
   }, [value]);
   return (
     <span ref={ref} aria-label={`${prefix}${value}${suffix}`}>
-      {prefix}
+      {prefix && <span className="counter-prefix">{prefix}</span>}
       {count}
       {suffix}
     </span>

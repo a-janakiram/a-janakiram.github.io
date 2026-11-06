@@ -5,10 +5,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { projects, impactMetrics, type Project } from '@/data/projects';
 import { experience } from '@/data/experience';
 import { skillGroups, principles } from '@/data/skills';
-import { education, languages } from '@/data/education';
 import { aiSection } from '@/data/ai';
+import { experienceImages, projectImages, sceneImages } from '@/data/images';
 import { Counter, DrawLine, Parallax, Reveal, Tilt } from './Motion';
 import { CodeLinesArt, ContourArt, DotGridArt, HorizonArt } from './SectionArt';
+import { Scene } from './Scene';
 import { WorkspaceVisual } from './WorkspaceVisual';
 import { SlideText } from './SlideText';
 import { ContactActions } from './ContactActions';
@@ -45,10 +46,16 @@ const conceptCaptions: Record<string, string> = {
   payments: 'Manual steps → automated workflow',
 };
 
+function ProjectCover({ id }: { id: string }) {
+  const src = projectImages[id];
+  return src ? <img className="project-cover" src={src} alt="" loading="lazy" decoding="async" /> : null;
+}
+
 function ProjectVisual({ project }: { project: Project }) {
   if (project.id === 'async-pdf') {
     return (
       <div className="project-visual export-visual" aria-hidden="true">
+        <ProjectCover id={project.id} />
         <div className="visual-top">
           <span>
             <CircleDot /> PDF export
@@ -78,6 +85,7 @@ function ProjectVisual({ project }: { project: Project }) {
   if (project.id === 'calculation') {
     return (
       <div className="project-visual batch-visual" aria-hidden="true">
+        <ProjectCover id={project.id} />
         <span className="eyebrow">Many at once, kept in order</span>
         <div className="batch-lines">
           <div className="batch-source">
@@ -119,6 +127,7 @@ function ProjectVisual({ project }: { project: Project }) {
   const Icon = icons[project.id as keyof typeof icons] || Code2;
   return (
     <div className={`project-visual concept-visual concept-${project.id}`} aria-hidden="true">
+      <ProjectCover id={project.id} />
       <div className="concept-grid" />
       <Parallax className="concept-parallax" speed={0.05} max={18}>
         <div className="concept-symbol">
@@ -159,7 +168,8 @@ export default function Sections() {
           </div>
         </div>
       </section>
-      <section className="section section-alt has-art work-section" id="work">
+      <Scene image={sceneImages.work} number="02" title="Selected work" pinned />
+      <section className="section section-alt sheet has-art work-section" id="work">
         <Parallax className="art-slot art-work" speed={0.06} max={80}>
           <ContourArt />
         </Parallax>
@@ -208,7 +218,8 @@ export default function Sections() {
         </div>
       </section>
 
-      <section className="section has-art impact-section" id="impact">
+      <Scene image={sceneImages.results} number="03" title="Results" />
+      <section className="section sheet has-art impact-section" id="impact">
         <Parallax className="art-slot art-impact" speed={0.05} max={60}>
           <DotGridArt />
         </Parallax>
@@ -236,7 +247,7 @@ export default function Sections() {
         </div>
       </section>
 
-      <section className="section section-alt principles-section" id="principles">
+      <section className="section section-alt sheet principles-section" id="principles">
         <div className="section-inner">
           <Reveal>
             <Label number="04">HOW I WORK</Label>
@@ -266,7 +277,8 @@ export default function Sections() {
         </div>
       </section>
 
-      <section className="section technology-section" id="skills">
+      <Scene image={sceneImages.toolkit} number="05" title="The toolkit" />
+      <section className="section sheet technology-section" id="skills">
         <div className="section-inner">
           <Reveal>
             <Label number="05">THE TOOLKIT</Label>
@@ -313,7 +325,8 @@ export default function Sections() {
         </div>
       </section>
 
-      <section className="section has-art ai-section" id="ai">
+      <Scene image={sceneImages.ai} number="06" title="AI-assisted development" pinned />
+      <section className="section sheet has-art ai-section" id="ai">
         <Parallax className="art-slot art-ai" speed={0.07} max={70}>
           <CodeLinesArt />
         </Parallax>
@@ -340,7 +353,7 @@ export default function Sections() {
               const Icon = pillarIcons[pillar.icon] ?? Rocket;
               return (
                 <Reveal key={pillar.title} delay={i * 0.06} rise={32}>
-                  <Tilt className="ai-card">
+                  <Tilt className="ai-card" openCursor={false}>
                     <span className="principle-icon">
                       <Icon />
                     </span>
@@ -354,7 +367,8 @@ export default function Sections() {
         </div>
       </section>
 
-      <section className="section experience-section" id="experience">
+      <Scene image={sceneImages.experience} number="07" title="Experience" />
+      <section className="section sheet experience-section" id="experience">
         <div className="section-inner">
           <Reveal>
             <Label number="07">EXPERIENCE</Label>
@@ -377,45 +391,24 @@ export default function Sections() {
                   </summary>
                   <div className="experience-detail">
                     <p>{role.detail}</p>
+                    {experienceImages[role.company] && <img className="experience-image" src={experienceImages[role.company]} alt="" loading="lazy" decoding="async" />}
                   </div>
                 </details>
               </Reveal>
             ))}
           </div>
-          <Reveal>
-            <div className="education-row">
-              <div>
-                <span className="eyebrow">Where it began</span>
-                <h3>{education.degree}</h3>
-                <p>
-                  {education.institution}
-                </p>
-              </div>
-              <div className="languages">
-                <span className="eyebrow">Languages</span>
-                {languages.map((l) => (
-                  <span key={l}>{l}</span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      <section className="statement-section">
-        <div className="section-inner">
-          <Parallax className="statement-glow" speed={0.06} max={60} />
-          <Reveal>
-            <span className="statement-mark">
-              <Braces />
-            </span>
-            <SlideText as="h2" when="view" segments={[{ text: 'I don’t just build features.\n' }, { text: 'I build software people can rely on.', className: 'statement-accent' }]} />
-            <p>Curiosity brought me here, and learning keeps me going. There’s always a better question to ask, and something worth building.</p>
-          </Reveal>
-        </div>
-      </section>
+      <Scene image={sceneImages.statement} className="scene-statement" pinned>
+        <span className="statement-mark">
+          <Braces />
+        </span>
+        <SlideText as="h2" when="view" segments={[{ text: 'I don’t just build features.\n' }, { text: 'I build software people can rely on.', className: 'statement-accent' }]} />
+        <p>Curiosity brought me here, and learning keeps me going. There’s always a better question to ask, and something worth building.</p>
+      </Scene>
 
-      <section className="section has-art contact-section" id="contact">
+      <section className="section sheet has-art contact-section" id="contact">
         <Parallax className="art-slot art-contact" speed={0.05} max={50}>
           <HorizonArt />
         </Parallax>

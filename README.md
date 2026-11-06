@@ -28,7 +28,7 @@ Nitro picks the deploy target automatically (for example Netlify when built ther
 
 A single page (`src/routes/index.tsx`) with a sticky header whose links highlight the current section (About, Work, Toolkit, AI, Experience).
 
-1. **Hero**: oversized name, an intro paragraph beside the portrait, and floating icons that scatter as the hero scrolls out.
+1. **Hero**: oversized name with the intro paragraph and actions stacked directly above it, the portrait on the left (it ripples when hovered), and floating icons that scatter as the hero scrolls out.
 2. **About**: the same portrait, which glides from the hero into this section as you scroll.
 3. **Selected work**: six project cards that open a case study (challenge, what I did, what changed, how it works):
    - Resumable PDF Exports, Bulk Product Calculations, Finding the Right Replacement Product and Company Asset Tracking (EBM-Papst)
@@ -36,19 +36,25 @@ A single page (`src/routes/index.tsx`) with a sticky header whose links highligh
    - Payment Operations Dashboard (Surfboard Payments)
 4. **Results**, **How I work**, **Toolkit**, **AI-assisted development**, **Experience**, a closing statement, and **Contact**. Lower sections load once they are near the viewport.
 
+Between sections, full-bleed pictures ("scenes") open from a rounded card to the full page width, and the next section rises over them like a curtain. The scenes before Selected work and AI-assisted development, and the closing statement, are pinned for a moment; the others are lighter strips. All pictures are placeholders.
+
 ## Where to edit things
 
 | What | Where |
 | --- | --- |
 | Projects, results | `src/data/projects.ts` |
 | Experience | `src/data/experience.ts` |
-| Education and languages | `src/data/education.ts` |
 | Skill groups, working principles | `src/data/skills.ts` |
 | AI-assisted development section | `src/data/ai.ts` |
 | Email, LinkedIn, GitHub, resume links | `public/portfolio-config.json` (leave a value `null` to show a "coming soon" message) |
 | Profile photo | `src/data/profile.ts` |
+| Scene, project and experience pictures | `src/data/images.ts` (placeholders live in `public/images/placeholders/`) |
 | Colours, fonts, layout | `src/styles.css` |
 | Page title, description, favicon | `src/routes/__root.tsx`, `src/routes/index.tsx`, `public/favicon.svg` |
+
+### Placeholder pictures
+
+Every scene, project card and experience row uses a placeholder SVG from `public/images/placeholders/`. Replace a file (keep the name) or point the entry in `src/data/images.ts` at your own photo; wide 16:10 images around 2400 px work best. Pictures are decorative and decoded lazily.
 
 ### Profile photo
 
@@ -62,14 +68,15 @@ The portrait appears in the hero and slides down into the About section, so it s
 
 ## Design system
 
-- **Palette** (`src/styles.css`, tokens in `:root` for light and `.dark` for dark): both themes share one lime accent (`#C6F35F`). Dark uses lime actions (with aqua `#8FE3D6`) on a deep teal background (`#072B32`). Light uses near-black ink (`#161912`) for text and buttons on warm paper (`#F7F5EF`), with lime as a highlighter for marks, dots and the star, since lime cannot carry text on a light background.
+- **Palette** (`src/styles.css`, tokens in `:root` for light and `.dark` for dark): both themes share one coral accent (`#FF8B5E`). Dark uses coral actions (with peach `#FFC9A8`) on a deep midnight navy background (`#0E1527`). Light uses deep ink (`#1A1626`) for text and buttons on warm paper (`#F7F5EF`), with coral as a highlighter for marks, dots and the star, since coral cannot carry small text on a light background.
 - **Themes**: first visit follows the system setting; the toggle in the header saves the choice in `localStorage` (`theme`). An inline script in `src/routes/__root.tsx` applies it before first paint, so there is no flash.
 - **Fonts**: Excon (display: name, headings, large numbers; free for commercial use, self-hosted from `public/fonts/`), Viga (card titles, tagline, logo) and Josefin Sans (body text), both from Google Fonts.
 - The 3D workspace scene reads the `--scene-*` tokens, so it follows the active theme.
 
 ## Motion
 
-- `HeroPortrait.tsx` is the one portrait image. It is `position: fixed` and follows two empty slots, `[data-portrait-slot="hero"]` (hero) and `[data-portrait-slot="about"]` (About), blending their position and size as you scroll until it lands in About. Only transform, width and height are written; with reduced motion it simply swaps slots. The hero is otherwise static layout, with no pinned or sliding sections.
+- `HeroPortrait.tsx` is the one portrait image. It is `position: fixed` and follows two empty slots, `[data-portrait-slot="hero"]` (hero) and `[data-portrait-slot="about"]` (About), blending their position and size as you scroll until it lands in About. Only transform, width and height are written; with reduced motion it simply swaps slots. Hovering the portrait (fine pointers only, not with reduced motion) ripples it with an SVG turbulence/displacement filter that is applied only while the effect is visible. The hero itself is static layout.
+- `Scene.tsx` renders the full-bleed pictures between sections. Scroll progress is written as CSS variables (`--p` open, `--q` travel, `--c` caption) that drive a clip-path, a parallax/zoom and the chapter caption. Pinned scenes (wide screens, no reduced motion) hold the picture while the next `.sheet` section slides over it; small screens and reduced motion get a plain picture.
 - `Loader.tsx` is the opening animation (name slides up, a line fills, then the screen slides away; `INTRO_MS` is mirrored in `.loader` in `styles.css`). It is skipped for reduced motion, and the hero entrance starts after it.
 - `SlideText.tsx` is the slide-up text reveal used for the hero name, the tagline and section headings (CSS only; headings start when they scroll into view).
 - `<Parallax>` (`src/components/portfolio/Motion.tsx`) gives sections and cards small depth shifts; it is disabled below 900 px.

@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder cut-out portrait">
   <defs>
     <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0f4953"/>
-      <stop offset="1" stop-color="#0a3239"/>
+      <stop offset="0" stop-color="#2a3a6e"/>
+      <stop offset="1" stop-color="#1c2750"/>
     </linearGradient>
     <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffe3e1"/>
       <stop offset="1" stop-color="#ffcfd2"/>
     </linearGradient>
     <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#072b32"/>
-      <stop offset="1" stop-color="#051f25"/>
+      <stop offset="0" stop-color="#1a1230"/>
+      <stop offset="1" stop-color="#120c22"/>
     </linearGradient>
   </defs>
   <path d="M40 1000c0-210 130-340 360-340s360 130 360 340z" fill="url(#shirt)"/>
-  <path d="M300 690c24 56 62 86 100 86s76-30 100-86c-30-14-66-22-100-22s-70 8-100 22z" fill="#051f25" opacity="0.55"/>
+  <path d="M300 690c24 56 62 86 100 86s76-30 100-86c-30-14-66-22-100-22s-70 8-100 22z" fill="#120c22" opacity="0.55"/>
   <path d="M312 664c22 46 52 70 88 70s66-24 88-70" fill="none" stroke="#f98e6e" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
   <rect x="348" y="540" width="104" height="170" rx="46" fill="url(#skin)"/>
   <ellipse cx="270" cy="430" rx="22" ry="38" fill="url(#skin)"/>
   <ellipse cx="530" cy="430" rx="22" ry="38" fill="url(#skin)"/>
   <ellipse cx="400" cy="410" rx="136" ry="168" fill="url(#skin)"/>
   <path d="M258 400c-14-132 62-206 146-206 96 0 144 80 134 184-34-70-94-104-162-98-56 6-98 40-118 120z" fill="url(#hair)"/>
-  <path d="M350 442c10 8 22 8 32 0M418 442c10 8 22 8 32 0" fill="none" stroke="#072b32" stroke-width="7" stroke-linecap="round"/>
+  <path d="M350 442c10 8 22 8 32 0M418 442c10 8 22 8 32 0" fill="none" stroke="#1a1230" stroke-width="7" stroke-linecap="round"/>
   <path d="M370 510c20 14 40 14 60 0" fill="none" stroke="#f98e6e" stroke-width="7" stroke-linecap="round"/>
 </svg>

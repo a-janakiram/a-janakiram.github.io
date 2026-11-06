@@ -52,9 +52,9 @@ export function CodeLinesArt({ className = '' }: { className?: string }) {
 }
 
 const horizonLines = [
-  { d: 'M0 220 L140 170 L300 215 L480 150 L660 210 L840 160 L1020 215 L1200 170 L1440 205', width: 1.6, base: 0.3, duration: 9 },
-  { d: 'M0 270 L180 235 L360 265 L560 220 L760 262 L960 228 L1160 266 L1440 236', width: 1.2, base: 0.18, duration: 12 },
-  { d: 'M0 305 L220 285 L480 300 L760 280 L1040 303 L1440 285', width: 1, base: 0.12, duration: 15 },
+  { d: 'M0 220 L140 170 L300 215 L480 150 L660 210 L840 160 L1020 215 L1200 170 L1440 205', width: 0.8, base: 0.3, duration: 9 },
+  { d: 'M0 270 L180 235 L360 265 L560 220 L760 262 L960 228 L1160 266 L1440 236', width: 0.6, base: 0.18, duration: 12 },
+  { d: 'M0 305 L220 285 L480 300 L760 280 L1040 303 L1440 285', width: 0.5, base: 0.12, duration: 15 },
 ];
 
 // Hill lines with a soft colour glow that keeps drifting along them. Each line has its own gradient, whose
@@ -93,7 +93,7 @@ export function HorizonArt({ className = '' }: { className?: string }) {
         <path key={`base-${d}`} d={d} fill="none" stroke="currentColor" strokeWidth={width} style={{ opacity: base }} />
       ))}
       {horizonLines.map(({ d, width }, i) => (
-        <path key={`flow-${d}`} d={d} fill="none" stroke={`url(#horizon-glow-${i})`} strokeWidth={width + 0.6} />
+        <path key={`flow-${d}`} d={d} fill="none" stroke={`url(#horizon-glow-${i})`} strokeWidth={width + 0.3} />
       ))}
     </svg>
   );
