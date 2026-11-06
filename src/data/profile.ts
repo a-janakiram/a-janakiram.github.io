@@ -1,8 +1,7 @@
 // Personal details shown on the page.
 //
-// The About section uses a *cut-out* portrait: a PNG or WebP with a transparent background, so the person
-// blends into the page instead of sitting inside a frame. The bottom of the image is faded out automatically,
-// which lets clothing melt into the background in both light and dark themes.
+// The portrait appears in the hero and slides down into the About section, sitting on a gradient card. A *cut-out*
+// (a PNG or WebP with a transparent background) works best, so the person stands on the card.
 //
 // To use your own photo:
 // 1. Remove the photo's background (for example with remove.bg, Photoshop, Canva, or Figma) and export a

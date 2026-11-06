@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { registerParallaxLayer, subscribeScrollProgress } from '@/lib/scroll-effects';
 
@@ -89,37 +89,25 @@ export function AmbientBackground() {
   );
 }
 
-// Writes --so (0 → 1) on the element as the section containing it scrolls out of view, so children can scatter outward.
-export function useScatter(ref: RefObject<HTMLElement | null>) {
+// A hairline that draws itself from left to right the first time it scrolls into view.
+export function DrawLine({ className = '' }: { className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [drawn, setDrawn] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const section = el.closest('section') ?? el;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (reduce.matches) {
-        el.style.setProperty('--so', '0');
-        return;
-      }
-      const viewport = window.innerHeight;
-      const raw = (viewport * 0.8 - section.getBoundingClientRect().bottom) / (viewport * 0.55);
-      const p = Math.min(Math.max(raw, 0), 1);
-      el.style.setProperty('--so', (1 - (1 - p) * (1 - p)).toFixed(3));
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    schedule();
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, [ref]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setDrawn(true);
+        observer.disconnect();
+      },
+      { rootMargin: '0px 0px -5% 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return <span ref={ref} className={`draw-line ${drawn ? 'is-drawn' : ''} ${className}`} aria-hidden="true" />;
 }
 
 export function Cursor() {

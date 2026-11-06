@@ -1,5 +1,5 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Activity, ArrowRight, ArrowUpRight, Bot, Braces, Check, ChevronDown, CircleDot, Cloud, Code2, GitBranch, Languages, Layers, Lightbulb, MessageSquareText, Rocket, ShieldCheck, Sparkles, Terminal, TrendingUp, UserCheck, Users, Workflow, X, LifeBuoy } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Activity, ArrowRight, ArrowUpRight, Bot, Braces, Check, ChevronDown, CircleDot, Cloud, Code2, GitBranch, Languages, Layers, MessageSquareText, Rocket, ShieldCheck, Sparkles, TrendingUp, UserCheck, Users, Workflow, X, LifeBuoy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { projects, impactMetrics, type Project } from '@/data/projects';
@@ -7,8 +7,7 @@ import { experience } from '@/data/experience';
 import { skillGroups, principles } from '@/data/skills';
 import { education, languages } from '@/data/education';
 import { aiSection } from '@/data/ai';
-import { profile } from '@/data/profile';
-import { Counter, Parallax, Reveal, Tilt, useScatter } from './Motion';
+import { Counter, DrawLine, Parallax, Reveal, Tilt } from './Motion';
 import { CodeLinesArt, ContourArt, DotGridArt, HorizonArt } from './SectionArt';
 import { WorkspaceVisual } from './WorkspaceVisual';
 import { SlideText } from './SlideText';
@@ -131,47 +130,6 @@ function ProjectVisual({ project }: { project: Project }) {
   );
 }
 
-type Chip = { angle: number; speed: number; max: number; size?: 'lg' | 'sm'; text?: string; icon?: ReactNode };
-
-const chips: Chip[] = [
-  { angle: -145, speed: 0.1, max: 34, size: 'sm', icon: <Bot /> },
-  { angle: -98, speed: -0.08, max: 30, icon: <Code2 /> },
-  { angle: -48, speed: 0.12, max: 36, size: 'sm', text: '</>' },
-  { angle: 2, speed: -0.1, max: 30, size: 'lg', icon: <Terminal /> },
-  { angle: 52, speed: 0.08, max: 28, size: 'sm', icon: <Sparkles /> },
-  { angle: 122, speed: -0.07, max: 26, size: 'sm', text: '{ }' },
-  { angle: 172, speed: 0.11, max: 34, icon: <Lightbulb /> },
-];
-
-// A cut-out portrait that melts into the page: no frame and no lines. Small icons sit on an ellipse around it and
-// scatter outward (--so) as the About section scrolls away.
-function Portrait() {
-  const photo = profile.about;
-  const root = useRef<HTMLDivElement>(null);
-  useScatter(root);
-  return (
-    <div className="portrait" ref={root}>
-      <div className="portrait-glow" aria-hidden="true" />
-      {chips.map(({ angle, speed, max, size, text, icon }) => {
-        const rad = (angle * Math.PI) / 180;
-        const cos = Math.cos(rad);
-        const sin = Math.sin(rad);
-        return (
-          <div key={angle} className="orbit-item" style={{ left: `${(50 + cos * 56).toFixed(1)}%`, top: `${(50 + sin * 52).toFixed(1)}%` }} aria-hidden="true">
-            <Parallax speed={speed} max={max}>
-              <span className="scatter" style={{ '--dx': `${Math.round(cos * 520)}px`, '--dy': `${Math.round(sin * 520)}px`, '--rot': `${angle > 0 ? 30 : -30}deg` } as CSSProperties}>
-                <span className={`deco-chip ${size === 'lg' ? 'deco-chip-lg' : ''} ${size === 'sm' ? 'deco-chip-sm' : ''} ${text ? 'deco-chip-text' : ''}`}>{text ?? icon}</span>
-              </span>
-            </Parallax>
-          </div>
-        );
-      })}
-      <Parallax className="portrait-figure" speed={0.03} max={22}>
-        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" style={{ objectPosition: photo.objectPosition }} />
-      </Parallax>
-    </div>
-  );
-}
 const pillarIcons: Record<string, typeof Rocket> = { rocket: Rocket, pair: Users, prompt: MessageSquareText, judgement: UserCheck };
 
 export default function Sections() {
@@ -186,9 +144,10 @@ export default function Sections() {
       <section className="section about-section" id="about">
         <div className="section-inner">
           <div className="about-grid">
-            <Reveal className="about-portrait">
-              <Portrait />
-            </Reveal>
+            {/* The portrait itself is HeroPortrait; it flies from the hero and lands in this slot. */}
+            <div className="about-portrait">
+              <div className="portrait-slot" data-portrait-slot="about" aria-hidden="true" />
+            </div>
             <Reveal delay={0.1} className="about-copy">
               <Label number="01">ABOUT ME</Label>
               <SlideText as="h2" when="view" segments={[{ text: 'I came to software\nthe long way round.' }]} />
@@ -477,6 +436,7 @@ export default function Sections() {
       </section>
 
       <footer className="footer">
+        <DrawLine />
         <div className="section-inner">
           <div className="footer-top">
             <a href="#home" className="wordmark">
@@ -498,6 +458,7 @@ export default function Sections() {
               ))}
             </nav>
           </div>
+          <DrawLine className="footer-rule" />
           <div className="footer-bottom">
             <span>Software engineer · Chennai, India</span>
             <span>© {new Date().getUTCFullYear()} Janakiram</span>

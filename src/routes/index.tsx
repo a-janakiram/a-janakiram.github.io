@@ -4,8 +4,8 @@ import { ArrowDown, ArrowUpRight, Braces, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AmbientBackground, Cursor } from '@/components/portfolio/Motion';
 import { ContactActions } from '@/components/portfolio/ContactActions';
-import { HeroStage } from '@/components/portfolio/HeroStage';
-import { Glyphs, HeroCore } from '@/components/portfolio/HeroCore';
+import { HeroPortrait } from '@/components/portfolio/HeroPortrait';
+import { HeroIcons } from '@/components/portfolio/HeroIcons';
 import { ThemeToggle } from '@/components/portfolio/ThemeToggle';
 import { SlideText } from '@/components/portfolio/SlideText';
 import { INTRO_MS, Loader } from '@/components/portfolio/Loader';
@@ -93,6 +93,7 @@ function Portfolio() {
       </a>
       <Loader />
       <Cursor />
+      <HeroPortrait />
       <header className="site-header">
         <a href="#home" className="wordmark" aria-label="Janakiram home">
           <Braces />
@@ -116,49 +117,40 @@ function Portfolio() {
         </div>
       </header>
       <main id="main">
-        <div className="hero-track">
+        <div className="hero-sky" aria-hidden="true" />
         <section className="hero" id="home">
-          <HeroStage>
-            <div className="stage-layer stage-sky" data-depth="0.04" aria-hidden="true" />
-            <div className="stage-layer stage-name" data-depth="0.26">
-              <SlideText as="h1" className="hero-name" by="char" step={55} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
+          <div className="section-inner hero-inner">
+            <div className="hero-rule" />
+            <HeroIcons />
+            <div className="portrait-slot hero-slot" data-portrait-slot="hero" aria-hidden="true" />
+            <div className="hero-copy">
+              <SlideText
+                as="p"
+                className="hero-subtitle"
+                delay={INTRO_MS + 700}
+                step={28}
+                segments={[{ text: 'I build complete web applications, from the screens people use to the services that power them. Friendly on the surface, dependable underneath.' }]}
+              />
+              <div className="hero-actions hero-rise">
+                <Button asChild size="lg" variant="default">
+                  <a href="#work" onClick={() => setLower(true)}>
+                    See what I’ve built <ArrowUpRight />
+                  </a>
+                </Button>
+                <ContactActions resumeOnly compact />
+              </div>
             </div>
-            <div className="stage-layer stage-core" data-depth="0.5" aria-hidden="true">
-              <HeroCore />
-            </div>
-            <div className="stage-layer stage-glyphs" data-depth="0.72" aria-hidden="true">
-              <Glyphs />
-            </div>
-          </HeroStage>
-          <div className="section-inner hero-content">
-            <div className="hero-eyebrow">
-              <span className="small-dot" /> Chennai, India <span className="eyebrow-divider" /> Open to meaningful opportunities
-            </div>
-            <SlideText
-              as="p"
-              className="hero-tagline"
-              delay={INTRO_MS + 700}
-              step={65}
-              segments={[{ text: 'Full-stack developer who makes complicated things ' }, { text: 'feel simple.', className: 'gradient-text' }]}
-            />
-            <p className="hero-subtitle">I build complete web applications, from the screens people use to the services that power them. Friendly on the surface, dependable underneath.</p>
-            <div className="hero-actions">
-              <Button asChild size="lg" variant="default">
-                <a href="#work" onClick={() => setLower(true)}>
-                  See what I’ve built <ArrowUpRight />
-                </a>
-              </Button>
-              <ContactActions resumeOnly compact />
+            <div className="hero-title">
+              <SlideText as="h1" className="hero-name" by="char" step={70} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
             </div>
           </div>
-          <a href="#about" className="scroll-link" onClick={() => setLower(true)}>
+          <a href="#about" className="scroll-link hero-rise" onClick={() => setLower(true)}>
             <span className="scroll-icon">
               <ArrowDown />
             </span>
             Scroll to explore
           </a>
         </section>
-        </div>
         <div className="page-sheet">
           <AmbientBackground />
           <div className="stack-strip">

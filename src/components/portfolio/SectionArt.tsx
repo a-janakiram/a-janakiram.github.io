@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 // Decorative background artwork for sections. Everything draws with currentColor and theme tokens,
 // so it adapts to light and dark and stays low-contrast behind the content.
 const contour = (cx: number, cy: number, radius: number, seed: number) => {
@@ -49,12 +51,50 @@ export function CodeLinesArt({ className = '' }: { className?: string }) {
   );
 }
 
+const horizonLines = [
+  { d: 'M0 220 L140 170 L300 215 L480 150 L660 210 L840 160 L1020 215 L1200 170 L1440 205', width: 1.6, base: 0.3, duration: 9 },
+  { d: 'M0 270 L180 235 L360 265 L560 220 L760 262 L960 228 L1160 266 L1440 236', width: 1.2, base: 0.18, duration: 12 },
+  { d: 'M0 305 L220 285 L480 300 L760 280 L1040 303 L1440 285', width: 1, base: 0.12, duration: 15 },
+];
+
+// Hill lines with a soft colour glow that keeps drifting along them. Each line has its own gradient, whose
+// position is animated (SMIL) and whose colour drifts in CSS; both pause while the art is off screen.
 export function HorizonArt({ className = '' }: { className?: string }) {
+  const ref = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = (visible: boolean) => {
+      svg.classList.toggle('is-live', visible);
+      if (visible && !reduce.matches) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    };
+    sync(false);
+    const observer = new IntersectionObserver(([entry]) => sync(Boolean(entry?.isIntersecting)));
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <svg className={`section-art ${className}`} viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M0 220 L140 170 L300 215 L480 150 L660 210 L840 160 L1020 215 L1200 170 L1440 205" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M0 270 L180 235 L360 265 L560 220 L760 262 L960 228 L1160 266 L1440 236" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.6" />
-      <path d="M0 305 L220 285 L480 300 L760 280 L1040 303 L1440 285" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+    <svg ref={ref} className={`section-art horizon-art ${className}`} viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        {horizonLines.map(({ duration }, i) => (
+          <linearGradient key={i} id={`horizon-glow-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
+            <stop offset="0" className="horizon-stop" stopOpacity="0" />
+            <stop offset="0.3" className="horizon-stop" stopOpacity="0" />
+            <stop offset="0.5" className="horizon-stop" stopOpacity="0.7" />
+            <stop offset="0.7" className="horizon-stop" stopOpacity="0" />
+            <stop offset="1" className="horizon-stop" stopOpacity="0" />
+            <animateTransform attributeName="gradientTransform" type="translate" from="-1440 0" to="1440 0" dur={`${duration * 1.4}s`} begin={`${-i * 4}s`} repeatCount="indefinite" />
+          </linearGradient>
+        ))}
+      </defs>
+      {horizonLines.map(({ d, width, base }) => (
+        <path key={`base-${d}`} d={d} fill="none" stroke="currentColor" strokeWidth={width} style={{ opacity: base }} />
+      ))}
+      {horizonLines.map(({ d, width }, i) => (
+        <path key={`flow-${d}`} d={d} fill="none" stroke={`url(#horizon-glow-${i})`} strokeWidth={width + 0.6} />
+      ))}
     </svg>
   );
 }
