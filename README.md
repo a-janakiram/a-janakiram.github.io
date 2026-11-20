@@ -68,6 +68,11 @@ The portrait appears in the hero and slides down into the About section, so it s
 
 `public/images/profile-cutout-placeholder.svg` is only a placeholder.
 
+## Build and deploy
+
+- `npm run build` creates a static, prerendered site in **`dist/`** (an `index.html` plus `assets/`, `fonts/`, `images/` and the rest of `public/`). Upload the contents of `dist/` to any static host (Netlify, Cloudflare Pages, S3, GitHub Pages, shared hosting). `npm run preview` serves it locally. The site must be served from the domain root.
+- `npm run build:server` builds the Nitro server bundle into `.output/` instead (a Node server, or the preset of the host it detects, such as Netlify functions). Use it only if you deploy that way.
+
 ## Design system
 
 - **Palette** (`src/styles.css`, tokens in `:root` for light and `.dark` for dark): both themes share one coral accent (`#FF8B5E`). Dark uses coral actions (with peach `#FFC9A8`) on a deep midnight navy background (`#0E1527`). Light uses deep ink (`#1A1626`) for text and buttons on warm paper (`#F7F5EF`), with coral as a highlighter for marks, dots and the star, since coral cannot carry small text on a light background.

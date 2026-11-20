@@ -169,7 +169,7 @@ var impactMetrics = [
 	},
 	{
 		value: 300,
-		prefix: "100 → ",
+		// prefix: "100 → ",
 		suffix: "",
 		label: "Product rows per PDF export",
 		source: "Resumable PDF exports"
