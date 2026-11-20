@@ -30,15 +30,17 @@ export function Scene({ image, number, title, pinned = false, className = '', ch
     let frame = 0;
     let visible = false;
 
-    const write = (p: number, q: number, c: number) => {
+    const write = (p: number, q: number, c: number, f: number) => {
       el.style.setProperty('--p', p.toFixed(3));
       el.style.setProperty('--q', q.toFixed(3));
       el.style.setProperty('--c', c.toFixed(3));
+      // Caption travel, -1 (above the picture) → 0 (middle) → 1 (below the picture); the CSS turns it into a translate.
+      el.style.setProperty('--f', f.toFixed(3));
     };
     const update = () => {
       frame = 0;
       if (reduce.matches) {
-        write(1, 0.5, 1);
+        write(1, 0.5, 1, 0);
         return;
       }
       if (!visible) return;
@@ -48,7 +50,10 @@ export function Scene({ image, number, title, pinned = false, className = '', ch
       const p = smooth(clamp((viewport - box.top) / (viewport * (hold ? 1 : 0.8))));
       const q = hold ? clamp(-box.top / Math.max(box.height - viewport, 1)) : clamp((viewport - box.top) / (viewport + box.height));
       const c = clamp((p - 0.6) / 0.4) * (hold ? 1 - clamp((q - 0.8) / 0.2) : 1);
-      write(p, q, c);
+      // Pinned: the title comes down from the top to the middle while the picture opens, then keeps sliding down while
+      // the next section covers it. Unpinned: it crosses the picture from top to bottom over the whole pass.
+      const f = hold ? clamp((viewport - box.top) / viewport) - 1 + q * 0.6 : (q - 0.5) * 2;
+      write(p, q, c, f);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -81,7 +86,7 @@ export function Scene({ image, number, title, pinned = false, className = '', ch
     <div ref={root} className={`scene ${pinned ? 'scene-pinned' : ''} ${className}`}>
       <div className="scene-pin">
         <div className="scene-frame">
-          <img className="scene-image" src={image.src} alt="" loading="lazy" decoding="async" />
+          <img className="scene-image " src={image.src} alt="" loading="lazy" decoding="async" />
           <div className="scene-shade" />
           <div className="scene-caption" aria-hidden={children ? undefined : true}>
             {children ?? (

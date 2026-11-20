@@ -6,6 +6,8 @@ import { AmbientBackground, Cursor } from '@/components/portfolio/Motion';
 import { ContactActions } from '@/components/portfolio/ContactActions';
 import { HeroPortrait } from '@/components/portfolio/HeroPortrait';
 import { HeroIcons } from '@/components/portfolio/HeroIcons';
+import { HeroPattern } from '@/components/portfolio/HeroPattern';
+import { HeroName } from '@/components/portfolio/HeroName';
 import { ThemeToggle } from '@/components/portfolio/ThemeToggle';
 import { SlideText } from '@/components/portfolio/SlideText';
 import { INTRO_MS, Loader } from '@/components/portfolio/Loader';
@@ -94,6 +96,7 @@ function Portfolio() {
       <Loader />
       <Cursor />
       <HeroPortrait />
+      <HeroName />
       <header className="site-header">
         <a href="#home" className="wordmark" aria-label="Janakiram home">
           <Braces />
@@ -118,6 +121,7 @@ function Portfolio() {
       </header>
       <main id="main">
         <div className="hero-sky" aria-hidden="true" />
+        <HeroPattern />
         <section className="hero" id="home">
           <div className="section-inner hero-inner">
             <HeroIcons />
@@ -141,7 +145,7 @@ function Portfolio() {
                 </div>
               </div>
               <div className="hero-title">
-                <SlideText as="h1" className="hero-name" by="char" step={70} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
+                <span className="name-slot hero-name" data-name-slot="hero" aria-hidden="true">Janakiram</span>
               </div>
             </div>
           </div>

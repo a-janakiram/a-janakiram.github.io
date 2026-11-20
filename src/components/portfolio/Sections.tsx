@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Activity, ArrowRight, ArrowUpRight, Bot, Braces, Check, ChevronDown, CircleDot, Cloud, Code2, GitBranch, Languages, Layers, MessageSquareText, Rocket, ShieldCheck, Sparkles, TrendingUp, UserCheck, Users, Workflow, X, LifeBuoy } from 'lucide-react';
+import { Activity, ArrowRight, ArrowUpRight, Bot, Braces, Check, ChevronDown, CircleDot, Cloud, Code2, GitBranch, Languages, Layers, MapPin, MessageSquareText, Rocket, ShieldCheck, Sparkles, TrendingUp, UserCheck, Users, Workflow, X, LifeBuoy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { projects, impactMetrics, type Project } from '@/data/projects';
@@ -43,19 +43,14 @@ const conceptCaptions: Record<string, string> = {
   replacement: 'Product data → the right replacement',
   assets: 'Manual tracking → one online tool',
   banking: 'Requirement → reliable feature',
+  plotza: 'Browse plots → get contact details',
   payments: 'Manual steps → automated workflow',
 };
-
-function ProjectCover({ id }: { id: string }) {
-  const src = projectImages[id];
-  return src ? <img className="project-cover" src={src} alt="" loading="lazy" decoding="async" /> : null;
-}
 
 function ProjectVisual({ project }: { project: Project }) {
   if (project.id === 'async-pdf') {
     return (
       <div className="project-visual export-visual" aria-hidden="true">
-        <ProjectCover id={project.id} />
         <div className="visual-top">
           <span>
             <CircleDot /> PDF export
@@ -85,7 +80,6 @@ function ProjectVisual({ project }: { project: Project }) {
   if (project.id === 'calculation') {
     return (
       <div className="project-visual batch-visual" aria-hidden="true">
-        <ProjectCover id={project.id} />
         <span className="eyebrow">Many at once, kept in order</span>
         <div className="batch-lines">
           <div className="batch-source">
@@ -123,11 +117,10 @@ function ProjectVisual({ project }: { project: Project }) {
       </div>
     );
   }
-  const icons = { replacement: Workflow, assets: Layers, banking: ShieldCheck, payments: Activity };
+  const icons = { replacement: Workflow, assets: Layers, banking: ShieldCheck, payments: Activity, plotza: MapPin };
   const Icon = icons[project.id as keyof typeof icons] || Code2;
   return (
     <div className={`project-visual concept-visual concept-${project.id}`} aria-hidden="true">
-      <ProjectCover id={project.id} />
       <div className="concept-grid" />
       <Parallax className="concept-parallax" speed={0.05} max={18}>
         <div className="concept-symbol">
@@ -147,24 +140,29 @@ export default function Sections() {
   const principleIcons = [TrendingUp, LifeBuoy, Activity, Sparkles];
   const skillIcons = [Code2, Cloud, GitBranch, Check, ShieldCheck, Braces, Bot, Languages];
   const activeGroup = skillGroups[skill];
+  const cover = selected ? projectImages[selected.id] : undefined;
 
   return (
     <>
       <section className="section about-section" id="about">
         <div className="section-inner">
           <div className="about-grid">
-            {/* The portrait itself is HeroPortrait; it flies from the hero and lands in this slot. */}
+            <div className="about-text">
+              {/* The name itself is HeroName; it slides here from the hero and settles above the text. */}
+              <span className="name-slot about-name" data-name-slot="about" aria-hidden="true">Janakiram</span>
+              <Reveal delay={0.1} className="about-copy">
+                <Label number="01">ABOUT ME</Label>
+                <SlideText as="h2" when="view" segments={[{ text: 'I came to software\nthe long way round.' }]} />
+                <p className="editorial-copy">
+                  I started in mechanical engineering and worked in customer operations before moving into software. That path taught me to <span>care about how things behave when people depend on them.</span>
+                </p>
+                <p className="body-copy">I also build multilingual applications, so one product can serve people in different languages.</p>
+              </Reveal>
+            </div>
+            {/* The portrait itself is HeroPortrait; it flies from the hero (left) and lands in this slot (right). */}
             <div className="about-portrait">
               <div className="portrait-slot" data-portrait-slot="about" aria-hidden="true" />
             </div>
-            <Reveal delay={0.1} className="about-copy">
-              <Label number="01">ABOUT ME</Label>
-              <SlideText as="h2" when="view" segments={[{ text: 'I came to software\nthe long way round.' }]} />
-              <p className="editorial-copy">
-                I started in mechanical engineering and worked in customer operations before moving into software. That path taught me to <span>care about how things behave when people depend on them.</span>
-              </p>
-              <p className="body-copy">I also build multilingual applications, so one product can serve people in different languages.</p>
-            </Reveal>
           </div>
         </div>
       </section>
@@ -218,7 +216,7 @@ export default function Sections() {
         </div>
       </section>
 
-      <Scene image={sceneImages.results} number="03" title="Results" />
+      <Scene image={sceneImages.results} number="03" title="Results" pinned />
       <section className="section sheet has-art impact-section" id="impact">
         <Parallax className="art-slot art-impact" speed={0.05} max={60}>
           <DotGridArt />
@@ -277,7 +275,7 @@ export default function Sections() {
         </div>
       </section>
 
-      <Scene image={sceneImages.toolkit} number="05" title="The toolkit" />
+      <Scene image={sceneImages.toolkit} number="05" title="The toolkit" pinned />
       <section className="section sheet technology-section" id="skills">
         <div className="section-inner">
           <Reveal>
@@ -304,7 +302,7 @@ export default function Sections() {
                     return (
                       <Button key={group.name} variant="ghost" className={`skill-node ${skill === i ? 'is-active' : ''}`} aria-pressed={skill === i} onMouseEnter={() => setSkill(i)} onFocus={() => setSkill(i)} onClick={() => setSkill(i)}>
                         {Icon && <Icon />}
-                        <span>{group.name}</span>
+                        <span className="text-ellipsis overflow-hidden">{group.name}</span>
                         <ArrowUpRight />
                       </Button>
                     );
@@ -367,7 +365,7 @@ export default function Sections() {
         </div>
       </section>
 
-      <Scene image={sceneImages.experience} number="07" title="Experience" />
+      <Scene image={sceneImages.experience} number="07" title="Experience" pinned />
       <section className="section sheet experience-section" id="experience">
         <div className="section-inner">
           <Reveal>
@@ -404,7 +402,7 @@ export default function Sections() {
         <span className="statement-mark">
           <Braces />
         </span>
-        <SlideText as="h2" when="view" segments={[{ text: 'I don’t just build features.\n' }, { text: 'I build software people can rely on.', className: 'statement-accent' }]} />
+        <SlideText as="h2" when="view" segments={[{ text: 'I don’t  just build features.\n' }, { text: 'I build software people can rely on.', className: 'statement-accent' }]} />
         <p>Curiosity brought me here, and learning keeps me going. There’s always a better question to ask, and something worth building.</p>
       </Scene>
 
@@ -473,12 +471,13 @@ export default function Sections() {
             <>
               <DialogHeader>
                 <span className="eyebrow">
-                  {selected.company} · {selected.category}
+                  {selected.company} Â· {selected.category}
                 </span>
                 <DialogTitle>{selected.title}</DialogTitle>
                 <DialogDescription>{selected.description}</DialogDescription>
               </DialogHeader>
               <div className="case-body">
+                {cover && <img className="case-cover" src={cover.src} alt={cover.alt} width={800} height={450} decoding="async" />}
                 <div className="case-columns">
                   <div>
                     <span className="eyebrow">The challenge</span>

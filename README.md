@@ -30,10 +30,11 @@ A single page (`src/routes/index.tsx`) with a sticky header whose links highligh
 
 1. **Hero**: oversized name with the intro paragraph and actions stacked directly above it, the portrait on the left (it ripples when hovered), and floating icons that scatter as the hero scrolls out.
 2. **About**: the same portrait, which glides from the hero into this section as you scroll.
-3. **Selected work**: six project cards that open a case study (challenge, what I did, what changed, how it works):
+3. **Selected work**: seven project cards that open a case study (an illustration, then challenge, what I did, what changed, how it works):
    - Resumable PDF Exports, Bulk Product Calculations, Finding the Right Replacement Product and Company Asset Tracking (EBM-Papst)
    - Enterprise Banking Features (Intellect Design Arena)
    - Payment Operations Dashboard (Surfboard Payments)
+   - Plotza, a plot listings platform for a client (React, Express.js)
 4. **Results**, **How I work**, **Toolkit**, **AI-assisted development**, **Experience**, a closing statement, and **Contact**. Lower sections load once they are near the viewport.
 
 Between sections, full-bleed pictures ("scenes") open from a rounded card to the full page width, and the next section rises over them like a curtain. The scenes before Selected work and AI-assisted development, and the closing statement, are pinned for a moment; the others are lighter strips. All pictures are placeholders.
@@ -43,6 +44,7 @@ Between sections, full-bleed pictures ("scenes") open from a rounded card to the
 | What | Where |
 | --- | --- |
 | Projects, results | `src/data/projects.ts` |
+| Project illustrations (shown in the opened case study) | `public/images/project-<id>.svg`, mapped in `src/data/images.ts` |
 | Experience | `src/data/experience.ts` |
 | Skill groups, working principles | `src/data/skills.ts` |
 | AI-assisted development section | `src/data/ai.ts` |

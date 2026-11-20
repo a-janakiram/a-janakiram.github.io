@@ -75,11 +75,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Janakiram â€” Software Engineer" },
+      { title: "Janakiram - Software Engineer" },
       { name: "description", content: "Full-stack software engineering: friendly, dependable web applications." },
       { name: "author", content: "Janakiram" },
       { name: "color-scheme", content: "light dark" },
-      { property: "og:title", content: "Janakiram â€” Software Engineer" },
+      { property: "og:title", content: "Janakiram - Software Engineer" },
       { property: "og:description", content: "Full-stack software engineering: friendly, dependable web applications." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

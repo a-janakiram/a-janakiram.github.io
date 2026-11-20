@@ -99,6 +99,24 @@ export const projects: Project[] = [
     tech: ['Angular', 'TypeScript', 'REST APIs'],
     highlights: ['Support for payment workflows and KYC automation.', 'Less manual processing and leaner API data exchange.'],
   },
+  {
+    id: 'plotza',
+    title: 'Plotza: Plot Listings Platform',
+    company: 'Client project',
+    category: 'Full-stack · End to end',
+    description: 'A plot listing platform in the spirit of 99acres, built for a client: visitors browse plots and get contact details, and admins manage everything.',
+    problem: 'The client needed a dependable place to list plots, where people could find a plot and reach the right person, and where the team could manage plots and users on its own.',
+    approach: 'I built it full stack with React and Express.js: a listing experience for visitors, and an admin side to manage plots and users. I also handled deployment, hosting, and the database, and I keep the application running.',
+    impact: 'A working platform where admins manage plots and users, and visitors can open a plot and get the contact details to follow up.',
+    tech: ['React', 'Express.js', 'Database', 'Deployment', 'Hosting'],
+    highlights: [
+      'Plot listings that visitors can browse and open.',
+      'Visitors can view a plot and get its contact details.',
+      'An admin side to manage plots and users.',
+      'Deployment, hosting, and the database handled and maintained end to end.',
+    ],
+    flow: ['Visitor', 'React app', 'Express API', 'Database', 'Contact details'],
+  },
 ];
 
 export const exportLimits = { originalRows: 100, capacityRows: 300, maxConcurrentJobs: 3, persistAuthTokens: false };

@@ -79,7 +79,7 @@ var Route$1 = createRootRouteWithContext()({
 				name: "viewport",
 				content: "width=device-width, initial-scale=1"
 			},
-			{ title: "Janakiram â€” Software Engineer" },
+			{ title: "Janakiram - Software Engineer" },
 			{
 				name: "description",
 				content: "Full-stack software engineering: friendly, dependable web applications."
@@ -94,7 +94,7 @@ var Route$1 = createRootRouteWithContext()({
 			},
 			{
 				property: "og:title",
-				content: "Janakiram â€” Software Engineer"
+				content: "Janakiram - Software Engineer"
 			},
 			{
 				property: "og:description",
