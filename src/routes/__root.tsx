@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Janakiram - Software Engineer" },
       { name: "description", content: "Full-stack software engineering: friendly, dependable web applications." },
       { name: "author", content: "Janakiram" },
-      { name: "color-scheme", content: "light dark" },
+      { name: "color-scheme", content: "dark light" },
       { property: "og:title", content: "Janakiram - Software Engineer" },
       { property: "og:description", content: "Full-stack software engineering: friendly, dependable web applications." },
       { property: "og:type", content: "website" },
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

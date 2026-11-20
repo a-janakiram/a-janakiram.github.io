@@ -4,8 +4,11 @@ export type Theme = 'light' | 'dark';
 
 export const THEME_STORAGE_KEY = 'theme';
 
+// Dark unless the visitor has chosen otherwise with the toggle (that choice is saved and wins on later visits).
+export const DEFAULT_THEME: Theme = 'dark';
+
 // Runs inline in <head> before first paint so the page never flashes the wrong theme.
-export const themeInitScript = `(function(){try{var s=localStorage.getItem('${THEME_STORAGE_KEY}');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.classList.toggle('dark',t==='dark');r.style.colorScheme=t;}catch(e){}})();`;
+export const themeInitScript = `(function(){try{var s=localStorage.getItem('${THEME_STORAGE_KEY}');var t=s==='light'||s==='dark'?s:'${DEFAULT_THEME}';var r=document.documentElement;r.classList.toggle('dark',t==='dark');r.style.colorScheme=t;}catch(e){}})();`;
 
 function readStoredTheme(): Theme | null {
   try {
@@ -14,10 +17,6 @@ function readStoredTheme(): Theme | null {
   } catch {
     return null;
   }
-}
-
-function systemTheme(): Theme {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export function getAppliedTheme(): Theme {
@@ -44,18 +43,12 @@ export function applyTheme(theme: Theme, { persist = false, animate = true } = {
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const onSystemChange = () => {
-    if (!readStoredTheme()) applyTheme(systemTheme());
-  };
-  media.addEventListener('change', onSystemChange);
   const onStorage = (event: StorageEvent) => {
-    if (event.key === THEME_STORAGE_KEY) applyTheme(readStoredTheme() ?? systemTheme(), { animate: false });
+    if (event.key === THEME_STORAGE_KEY) applyTheme(readStoredTheme() ?? DEFAULT_THEME, { animate: false });
   };
   window.addEventListener('storage', onStorage);
   return () => {
     observer.disconnect();
-    media.removeEventListener('change', onSystemChange);
     window.removeEventListener('storage', onStorage);
   };
 }

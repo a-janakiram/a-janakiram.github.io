@@ -76,7 +76,7 @@ The portrait appears in the hero and slides down into the About section, so it s
 ## Design system
 
 - **Palette** (`src/styles.css`, tokens in `:root` for light and `.dark` for dark): both themes share one coral accent (`#FF8B5E`). Dark uses coral actions (with peach `#FFC9A8`) on a deep midnight navy background (`#0E1527`). Light uses deep ink (`#1A1626`) for text and buttons on warm paper (`#F7F5EF`), with coral as a highlighter for marks, dots and the star, since coral cannot carry small text on a light background.
-- **Themes**: first visit follows the system setting; the toggle in the header saves the choice in `localStorage` (`theme`). An inline script in `src/routes/__root.tsx` applies it before first paint, so there is no flash.
+- **Themes**: the site opens in dark mode; the toggle in the header saves a visitor's choice in `localStorage` (`theme`), which then wins on later visits. An inline script in `src/routes/__root.tsx` applies it before first paint, so there is no flash.
 - **Fonts**: Excon (display: name, headings, large numbers; free for commercial use, self-hosted from `public/fonts/`), Viga (card titles, tagline, logo) and Josefin Sans (body text), both from Google Fonts.
 - The 3D workspace scene reads the `--scene-*` tokens, so it follows the active theme.
 

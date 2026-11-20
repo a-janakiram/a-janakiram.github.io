@@ -19,17 +19,17 @@ describe('Theme handling', () => {
   });
   afterEach(() => localStorage.clear());
 
-  it('follows the system preference on the first visit', () => {
-    mockSystemTheme(true);
+  it('is dark on the first visit, whatever the system preference is', () => {
+    mockSystemTheme(false);
     new Function(themeInitScript)();
     expect(getAppliedTheme()).toBe('dark');
-    mockSystemTheme(false);
+    mockSystemTheme(true);
     document.documentElement.className = '';
     new Function(themeInitScript)();
-    expect(getAppliedTheme()).toBe('light');
+    expect(getAppliedTheme()).toBe('dark');
   });
 
-  it('prefers the saved theme over the system preference', () => {
+  it('prefers the saved theme over the default', () => {
     mockSystemTheme(true);
     localStorage.setItem(THEME_STORAGE_KEY, 'light');
     new Function(themeInitScript)();
