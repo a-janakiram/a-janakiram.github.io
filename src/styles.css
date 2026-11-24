@@ -62,6 +62,7 @@
   --signal: #ff9a6c;
   --portrait-a: #2a1b3d;
   --portrait-b: #ff9a6c;
+  --portrait-glow: #e2552b;
   --pattern-a: oklch(0.3 0.02 300 / 0.16);
   --pattern-b: oklch(0.7 0.16 45 / 0.45);
   --grid-line: oklch(0.3 0.02 300 / 0.07);
@@ -101,6 +102,7 @@
   --signal: #ffd0b5;
   --portrait-a: #1a1230;
   --portrait-b: #ff9a6c;
+  --portrait-glow: #ffb98f;
   --pattern-a: oklch(0.85 0.05 275 / 0.2);
   --pattern-b: oklch(0.75 0.15 45 / 0.38);
   --grid-line: oklch(0.95 0.02 265 / 0.05);
@@ -191,9 +193,9 @@ html.theme-transition *::after {
 /* Scroll-driven wave: each line is exactly periodic (320 units, see HeroPattern), so sliding it sideways by the scroll distance looks like a running wave. It is still when the page is. */
 .pattern-wave { transform: translate3d(calc(var(--ps, 0) * var(--rate, 1) * -1px), calc(var(--ps, 0) * var(--dy, 0) * 1px), 0); }
 .hero .hero-inner { position: relative; height: 100%; padding-top: calc(72px + clamp(20px, 5svh, 48px)); }
-.hero-slot { position: absolute; top: 22%; left: clamp(20px, 5.5vw, 56px); width: min(66svh, 40vw); aspect-ratio: 4 / 5; }
-.hero-stack { position: absolute; right: clamp(20px, 5.5vw, 56px); bottom: 14%; display: flex; flex-direction: column; align-items: flex-end; gap: clamp(22px, 4.5svh, 44px); }
-.hero-copy { width: min(500px, 37vw); }
+.hero-slot { position: absolute; top: 9%; right: clamp(20px, 5.5vw, 56px); width: min(84svh, 54vw); aspect-ratio: 3 / 4; }
+.hero-stack { position: absolute; left: clamp(20px, 5.5vw, 56px); bottom: 14%; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(22px, 4.5svh, 44px); }
+.hero-copy { width: min(500px, 34vw); }
 .hero-title { display: block; }
 .hero-name { margin: 0; font-family: var(--font-display); font-size: clamp(56px, min(7.6vw, 14svh), 160px); font-weight: 900; line-height: 0.9; letter-spacing: -0.035em; text-transform: uppercase; white-space: nowrap; }
 .hero-name .slide-mask { clip-path: inset(-0.1em -0.5em -0.02em -0.5em); }
@@ -204,31 +206,34 @@ html.theme-transition *::after {
 .hero-icon { position: absolute; transform: translate3d(calc(var(--ho, 0) * var(--dx)), calc(var(--ho, 0) * var(--dy)), 0) rotate(calc(var(--ho, 0) * var(--rot))) scale(calc(1 - var(--ho, 0) * 0.4)); opacity: calc(1 - var(--ho, 0) * 0.9); }
 .hero-icon-chip { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in oklch, var(--card) 80%, transparent); backdrop-filter: blur(6px); color: var(--primary); box-shadow: var(--shadow-md); animation: icon-drift 7s ease-in-out infinite, rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards 3s; }
 .hero-icon-chip svg { width: 44%; height: 44%; }
-.hero-icon-a { top: 24%; left: 46%; }
-.hero-icon-b { top: 20%; right: 8%; }
+.hero-icon-a { top: 22%; left: 9%; }
+.hero-icon-b { top: 16%; left: 30%; }
 .hero-icon-b .hero-icon-chip { width: 46px; height: 46px; animation-delay: -2s, 3.1s; }
-.hero-icon-c { top: 38%; right: 24%; }
+.hero-icon-c { top: 36%; left: 20%; }
 .hero-icon-c .hero-icon-chip { width: 52px; height: 52px; animation-delay: -4s, 3.2s; }
 @keyframes icon-drift { 50% { transform: translateY(-8px); } }
 @keyframes name-rise { from { transform: translateY(112%) rotate(9deg); } }
 @keyframes line-draw { from { transform: scaleX(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
-/* The traveling portrait. The outer box is moved and sized on scroll (HeroPortrait) and provides the perspective; the
-   inner card is the framed picture that tilts toward the pointer (--tx/--ty). The hover wave is one SVG filter on the
-   same picture (not a second copy), so it never looks like another image sitting on top. */
+/* The traveling portrait: a background-free cut-out. The outer box is moved and sized on scroll (HeroPortrait) and
+   provides the perspective; the inner card tilts toward the pointer (--tx/--ty). On hover the figure lifts and gets a
+   glowing rim in the theme's --portrait-glow colour (--lift). There is no background behind the cursor. */
 .flight-portrait { position: fixed; top: 0; left: 0; z-index: 3; width: 0; height: 0; perspective: 900px; pointer-events: none; visibility: hidden; will-change: transform, width, height; }
 .flight-portrait.is-ready { visibility: visible; }
 .flight-portrait.is-offscreen { visibility: hidden; }
-.portrait-card { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-md); background: linear-gradient(155deg, var(--portrait-a) 0%, var(--portrait-b) 100%); box-shadow: var(--shadow-lg); transform: rotateX(calc(var(--ty, 0) * -9deg)) rotateY(calc(var(--tx, 0) * 11deg)) scale(calc(1 + var(--lift, 0) * 0.025)); transform-style: preserve-3d; will-change: transform; animation: portrait-reveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards 2.1s; }
-.portrait-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at calc(50% + var(--tx, 0) * 40%) calc(50% + var(--ty, 0) * 40%), oklch(1 0 0 / 0.22), transparent 55%); opacity: var(--lift, 0); }
-.portrait-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
-.portrait-card img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; animation: portrait-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) backwards 2.1s; }
-.flight-portrait.is-waving .portrait-card img { filter: url(#portrait-wave); }
-@keyframes portrait-reveal { from { clip-path: inset(100% 0 0 0 round 12px); } to { clip-path: inset(0 0 0 0 round 12px); } }
-@keyframes portrait-zoom { from { transform: scale(1.18); } }
+.portrait-card { position: absolute; inset: 0; isolation: isolate; transform: rotateX(calc(var(--ty, 0) * -7deg)) rotateY(calc(var(--tx, 0) * 9deg)) scale(calc(1 + var(--lift, 0) * 0.03)); transform-style: preserve-3d; will-change: transform; animation: portrait-reveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards 2.1s; }
+.portrait-card img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 0 calc(var(--lift, 0) * 22px) var(--portrait-glow)) brightness(calc(1 + var(--lift, 0) * 0.06)); transform: translate3d(calc(var(--tx, 0) * -8px * (1 - 2 * var(--flip, 0))), calc(var(--ty, 0) * -6px), 0); }
+/* The flip wrapper turns the picture (--flip, 0 → 1, set by HeroPortrait): the original in the hero, mirrored once it has landed in About. The entrance zoom lives here, on the wrapper that is always present, and uses the separate `scale` property so it does not fight the flip; if it sat on the images, switching theme (which swaps them) would replay it and look like a hover. */
+.portrait-flip { position: absolute; inset: 0; transform: rotateY(calc(var(--flip, 0) * 180deg)); transform-style: preserve-3d; animation: portrait-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) backwards 2.1s; }
+/* Two pictures, one per theme: only the one matching the active theme is displayed (the other is display:none, so it is also skipped by screen readers) */
+.portrait-card .portrait-dark { display: none; }
+.dark .portrait-card .portrait-light { display: none; }
+.dark .portrait-card .portrait-dark { display: block; }
+@keyframes portrait-reveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(-20% -20% -20% -20%); } }
+@keyframes portrait-zoom { from { scale: 1.12; } }
 
-.hero-subtitle { margin: 0; font-size: 19px; line-height: 1.65; color: var(--muted-foreground); text-align: right}
+.hero-subtitle { margin: 0; font-size: 19px; line-height: 1.65; color: var(--muted-foreground); text-align: left}
 .hero-subtitle .slide-mask { clip-path: inset(-0.1em -0.3em -0.3em -0.3em); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
 .hero-actions a, .hero-actions button, .contact-actions a, .contact-actions button { height: 50px; padding: 0 24px; border-radius: 999px; font-size: 15px; font-weight: 600; }
@@ -330,7 +335,7 @@ html.theme-transition *::after {
 .section-intro { max-width: 380px; margin: 0 0 4px; font-size: 16px; line-height: 1.7; color: var(--muted-foreground); }
 
 /* About */
-.about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; gap: clamp(40px, 7vw, 96px); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(40px, 7vw, 96px); }
 /* Name: the real text is HeroName (fixed, follows the two slots); the slots only reserve text-sized space and stay invisible */
 .name-slot { display: block; width: fit-content; visibility: hidden; pointer-events: none; }
 .about-text { position: relative; }
@@ -345,8 +350,8 @@ html.theme-transition *::after {
 .editorial-copy span { color: var(--foreground); }
 .body-copy { max-width: 560px; font-size: 17px; line-height: 1.8; color: var(--muted-foreground); }
 /* The About portrait is a slot; HeroPortrait places the picture on top of it */
-.about-portrait { width: 100%; max-width: 470px; margin: 0 0 0 auto; }
-.about-portrait .portrait-slot { width: 100%; aspect-ratio: 4 / 5; }
+.about-portrait { order: -1; width: 100%; max-width: 520px; margin: 0 auto 0 0; }
+.about-portrait .portrait-slot { width: 100%; aspect-ratio: 3 / 4; }
 
 /* Section artwork */
 .has-art { overflow: clip; isolation: isolate; }
@@ -616,7 +621,7 @@ html.theme-transition *::after {
   .pattern-waves { display: none; }
   .hero-stack { display: contents; }
   .hero-slot, .hero-copy, .hero-title { position: static; }
-  .hero-slot { width: min(76vw, 340px); margin: 32px auto 0; }
+  .hero-slot { width: min(100%, 480px); margin: 32px auto 0; }
   .hero-title { order: 1; margin-top: -28px; align-self: center; text-align: center; }
   .hero-name { font-size: 15.5vw; }
   .hero-copy { order: 2; width: auto; max-width: 520px; padding-top: 28px; margin-inline: auto; text-align: center; }

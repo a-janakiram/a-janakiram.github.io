@@ -58,8 +58,8 @@ export function HeroName() {
       const t = current;
       // Everything is in page coordinates and the element is absolutely positioned, so the browser scrolls it with the
       // page natively; only the blend progress t changes the position.
-      // Desktop: the name hangs from the right edge of its slot; stacked (mobile) layout: centred.
-      const startX = wide ? hero.right - baseW : hero.left + (hero.width - baseW) / 2;
+      // Desktop: the name sits at the left edge of its slot (bottom-left of the hero); stacked (mobile) layout: centred.
+      const startX = wide ? hero.left : hero.left + (hero.width - baseW) / 2;
       const startY = hero.top + (hero.height - baseH) / 2;
       const endScale = about ? about.font / hero.font : 1;
       const endX = about ? about.left : startX;

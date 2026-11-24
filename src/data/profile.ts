@@ -11,10 +11,13 @@
 export const profile = {
   name: 'Janakiram',
   about: {
-    src: '/images/profile-cutout-placeholder.svg',
+    // One picture per theme (the matching one is shown by CSS). `src` is the default.
+    src: '/images/my_pic_dark_theme.png',
+    light: '/images/my_pic_light_theme.png',
+    dark: '/images/my_pic_dark_theme.png',
     alt: 'Portrait of Janakiram, a software engineer based in Chennai',
-    width: 800,
-    height: 1000,
+    width: 864,
+    height: 1152,
     objectPosition: '50% 0%',
   },
 };
