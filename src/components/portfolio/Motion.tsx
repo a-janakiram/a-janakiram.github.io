@@ -89,13 +89,14 @@ export function AmbientBackground() {
   );
 }
 
-// A hairline that draws itself from left to right the first time it scrolls into view.
+// A hairline that draws itself into view the first time it reaches the viewport.
 export function DrawLine({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [drawn, setDrawn] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const trigger = el.parentElement ?? el;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
@@ -104,10 +105,60 @@ export function DrawLine({ className = '' }: { className?: string }) {
       },
       { rootMargin: '0px 0px -5% 0px' },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
+    observer.observe(trigger);
+    const frame = requestAnimationFrame(() => {
+      if (trigger.getBoundingClientRect().top <= window.innerHeight * 0.95) {
+        setDrawn(true);
+        observer.disconnect();
+      }
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, []);
   return <span ref={ref} className={`draw-line ${drawn ? 'is-drawn' : ''} ${className}`} aria-hidden="true" />;
+}
+
+export function ScrollProgressLine({ className = '' }: { className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    const list = el?.parentElement;
+    if (!el || !list) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const bounds = list.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const start = viewport * 0.72;
+      const finish = viewport * 0.4;
+      const distance = Math.max(bounds.height + start - finish, 1);
+      const progress = Math.min(Math.max((start - bounds.top) / distance, 0), 1);
+      el.style.setProperty('--scroll-progress', progress.toFixed(3));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(list);
+    void document.fonts?.ready.then(schedule);
+    schedule();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  return <span ref={ref} className={className} aria-hidden="true" />;
 }
 
 export function Cursor() {

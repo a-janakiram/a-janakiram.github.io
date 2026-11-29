@@ -7,8 +7,8 @@ const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 
 // One portrait that travels from the hero into the About section. It is fixed to the viewport and follows an empty
 // "slot" in each section: [data-portrait-slot="hero"] and [data-portrait-slot="about"]. While the page scrolls it
-// blends the two slot rectangles (position and size), so it reads as the same picture sliding down into the next
-// section. Only transform, width and height are written, no scroll hijacking, and reduced motion just swaps slots.
+// blends the two slot rectangles (position and size), so it reads as the same picture gliding into the next section.
+// Scroll progress adds a restrained paper-like flutter. Reduced motion skips the flutter and just swaps slots.
 export function HeroPortrait() {
   const root = useRef<HTMLDivElement>(null);
 
@@ -41,8 +41,9 @@ export function HeroPortrait() {
       el.style.width = `${width.toFixed(1)}px`;
       el.style.height = `${height.toFixed(1)}px`;
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      // Original in the hero, turned around as it settles into About (see .portrait-flip in styles.css).
-      el.style.setProperty('--flip', t.toFixed(3));
+      const flutter = reduce.matches ? 0 : Math.sin(t * Math.PI * 2) * Math.sin(t * Math.PI);
+      el.style.setProperty('--flight-turn', (flutter * 7).toFixed(3));
+      el.style.setProperty('--flight-fold', (flutter * 9).toFixed(3));
       el.classList.toggle('is-offscreen', y + height < 0 || y > viewport);
       el.classList.add('is-ready');
     };
@@ -65,32 +66,31 @@ export function HeroPortrait() {
     };
   }, []);
 
-  // Hover tilt and rim glow. The portrait is not clickable (pointer-events are off so it never blocks the page), so
-  // hover is detected from the pointer position. The card leans toward the pointer (--tx/--ty, eased) and the figure
-  // lifts and lights up its outline (--lift).
+  // The portrait is not clickable, so pointer position drives a subtle tilt without adding a hover highlight.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let hovering = false;
-    let amount = 0;
     let frame = 0;
     const target = { x: 0, y: 0 };
     const tilt = { x: 0, y: 0 };
 
     const tick = () => {
-      amount += ((hovering ? 1 : 0) - amount) * 0.1;
       tilt.x += (target.x - tilt.x) * 0.12;
       tilt.y += (target.y - tilt.y) * 0.12;
-      if (!hovering && amount < 0.01 && Math.abs(tilt.x) < 0.005 && Math.abs(tilt.y) < 0.005) {
-        amount = 0;
+      const settled = Math.abs(target.x - tilt.x) < 0.005 && Math.abs(target.y - tilt.y) < 0.005;
+      if (settled) {
+        tilt.x = target.x;
+        tilt.y = target.y;
         frame = 0;
-        for (const name of ['--tx', '--ty', '--lift']) el.style.removeProperty(name);
+        if (target.x === 0 && target.y === 0) {
+          el.style.removeProperty('--tx');
+          el.style.removeProperty('--ty');
+        }
         return;
       }
       el.style.setProperty('--tx', tilt.x.toFixed(3));
       el.style.setProperty('--ty', tilt.y.toFixed(3));
-      el.style.setProperty('--lift', amount.toFixed(3));
       frame = requestAnimationFrame(tick);
     };
     const move = (event: PointerEvent) => {
@@ -103,11 +103,9 @@ export function HeroPortrait() {
         target.x = 0;
         target.y = 0;
       }
-      hovering = inside;
       if (!frame) frame = requestAnimationFrame(tick);
     };
     const leave = () => {
-      hovering = false;
       target.x = 0;
       target.y = 0;
       if (!frame) frame = requestAnimationFrame(tick);
@@ -126,10 +124,8 @@ export function HeroPortrait() {
     <>
       <div ref={root} className="flight-portrait">
         <div className="portrait-card">
-          <div className="portrait-flip">
-            <img className="portrait-light" src={photo.light} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" fetchPriority="high" style={{ objectPosition: photo.objectPosition }} />
-            <img className="portrait-dark" src={photo.dark} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" fetchPriority="high" style={{ objectPosition: photo.objectPosition }} />
-          </div>
+          <img className="portrait-light" src={photo.light} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" fetchPriority="high" style={{ objectPosition: photo.objectPosition }} />
+          <img className="portrait-dark" src={photo.dark} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" fetchPriority="high" style={{ objectPosition: photo.objectPosition }} />
         </div>
       </div>
     </>

@@ -2,8 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Braces, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { tickerTechnologies } from '@/data/skills';
 import { AmbientBackground, Cursor } from '@/components/portfolio/Motion';
-import { ContactActions } from '@/components/portfolio/ContactActions';
 import { HeroPortrait } from '@/components/portfolio/HeroPortrait';
 import { HeroIcons } from '@/components/portfolio/HeroIcons';
 import { HeroPattern } from '@/components/portfolio/HeroPattern';
@@ -128,20 +128,35 @@ function Portfolio() {
             <div className="portrait-slot hero-slot" data-portrait-slot="hero" aria-hidden="true" />
             <div className="hero-stack">
               <div className="hero-copy">
+                <span className="availability">
+                  <span className="small-dot" />
+                  Available for new opportunities
+                </span>
+                <SlideText
+                  as="h1"
+                  className="hero-heading"
+                  delay={INTRO_MS + 350}
+                  step={72}
+                  segments={[{ text: 'Building Digital Experiences for the Future.' }]}
+                />
                 <SlideText
                   as="p"
                   className="hero-subtitle"
                   delay={INTRO_MS + 700}
                   step={28}
-                  segments={[{ text: 'I build complete web applications, from the screens people use to the services that power them. Friendly on the surface, dependable underneath.' }]}
+                  segments={[{ text: 'Software Developer focused on creating scalable, modern and engaging digital experiences.' }]}
                 />
                 <div className="hero-actions hero-rise">
                   <Button asChild size="lg" variant="default">
                     <a href="#work" onClick={() => setLower(true)}>
-                      See what I’ve built <ArrowUpRight />
+                      View My Work <ArrowUpRight />
                     </a>
                   </Button>
-                  <ContactActions resumeOnly compact />
+                  <Button asChild size="lg" variant="outline">
+                    <a href="#contact" onClick={() => setLower(true)}>
+                      Contact Me <ArrowUpRight />
+                    </a>
+                  </Button>
                 </div>
               </div>
               <div className="hero-title">
@@ -159,11 +174,20 @@ function Portfolio() {
         <div className="page-sheet">
           <AmbientBackground />
           <div className="stack-strip">
-            <div className="section-inner stack-strip-inner">
-              <span>The tools I reach for most</span>
-              <strong>
-                Angular<span>/</span>TypeScript<span>/</span>Node.js<span>/</span>AWS<span>/</span>AI-assisted
-              </strong>
+            <div className="stack-marquee">
+              <span className="sr-only">Technologies: {tickerTechnologies.join(', ')}</span>
+              <div className="stack-marquee-track" aria-hidden="true">
+                {[false, true].map((isDuplicate) => (
+                  <div className="stack-marquee-group" key={String(isDuplicate)} aria-hidden={isDuplicate}>
+                    {tickerTechnologies.map((technology) => (
+                      <span className="stack-marquee-item" key={technology}>
+                        {technology}
+                        <span className="stack-marquee-star">✦</span>
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           <div ref={sentinel} className="section-sentinel" />

@@ -193,7 +193,7 @@ export function HeroName() {
   return (
     <div ref={root} className="flight-name">
       <div ref={tiltEl} className="name-tilt">
-        <SlideText as="h1" className="hero-name" by="char" step={70} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
+        <SlideText as="p" className="hero-name" by="char" step={70} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
       </div>
     </div>
   );

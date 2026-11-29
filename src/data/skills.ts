@@ -9,6 +9,18 @@ export const skillGroups = [
   { name: 'Multilingual apps', summary: 'Products that speak their users’ language, so one application can serve people across languages and regions.', technologies: ['Multilingual application development'] },
 ];
 
+export const tickerTechnologies = [
+  'Angular',
+  'TypeScript',
+  'Node.js',
+  'AWS Lambda',
+  'React',
+  'DynamoDB',
+  'REST APIs',
+  'GitHub Copilot',
+  'AI-assisted development',
+];
+
 export const principles = [
   { title: 'Plan for growth.', text: 'Build for the people who will use it next year, not only today.', icon: 'scale' },
   { title: 'Expect things to go wrong.', text: 'Decide in advance what happens when something fails, so people get a clear answer instead of a surprise.', icon: 'failure' },

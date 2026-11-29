@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Activity, ArrowRight, ArrowUpRight, Bot, Braces, Check, ChevronDown, CircleDot, Cloud, Code2, GitBranch, Languages, Layers, MapPin, MessageSquareText, Rocket, ShieldCheck, Sparkles, TrendingUp, UserCheck, Users, Workflow, X, LifeBuoy } from 'lucide-react';
+import { Activity, ArrowRight, ArrowUpRight, Bot, Braces, Check, CircleDot, Cloud, Code2, GitBranch, Languages, Layers, MapPin, MessageSquareText, Rocket, ShieldCheck, Sparkles, TrendingUp, UserCheck, Users, Workflow, X, LifeBuoy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { projects, impactMetrics, type Project } from '@/data/projects';
@@ -7,7 +7,7 @@ import { experience } from '@/data/experience';
 import { skillGroups, principles } from '@/data/skills';
 import { aiSection } from '@/data/ai';
 import { experienceImages, projectImages, sceneImages } from '@/data/images';
-import { Counter, DrawLine, Parallax, Reveal, Tilt } from './Motion';
+import { Counter, DrawLine, Parallax, Reveal, ScrollProgressLine, Tilt } from './Motion';
 import { CodeLinesArt, ContourArt, DotGridArt, HorizonArt } from './SectionArt';
 import { Scene } from './Scene';
 import { WorkspaceVisual } from './WorkspaceVisual';
@@ -135,11 +135,9 @@ function ProjectVisual({ project }: { project: Project }) {
 const pillarIcons: Record<string, typeof Rocket> = { rocket: Rocket, pair: Users, prompt: MessageSquareText, judgement: UserCheck };
 
 export default function Sections() {
-  const [skill, setSkill] = useState(0);
   const [selected, setSelected] = useState<Project | null>(null);
   const principleIcons = [TrendingUp, LifeBuoy, Activity, Sparkles];
   const skillIcons = [Code2, Cloud, GitBranch, Check, ShieldCheck, Braces, Bot, Languages];
-  const activeGroup = skillGroups[skill];
   const cover = selected ? projectImages[selected.id] : undefined;
 
   return (
@@ -281,45 +279,35 @@ export default function Sections() {
           <Reveal>
             <Label number="05">THE TOOLKIT</Label>
             <div className="section-heading">
-              <SlideText as="h2" when="view" segments={[{ text: 'Tools, grouped by\n' }, { text: 'what they help me do.', className: 'text-muted-foreground' }]} />
-              <p className="section-intro">Pick a group to see what it covers and the tools I use for it.</p>
+              <SlideText as="h2" when="view" segments={[{ text: 'A full-stack toolkit,\n' }, { text: 'sharpened daily.', className: 'text-muted-foreground' }]} />
+              <p className="section-intro">Tools for building useful interfaces, reliable services, and software that lasts.</p>
             </div>
           </Reveal>
-          <Reveal>
-            <div className="technology-system">
-              <div className="skill-network">
-                <div className="skill-core">
-                  <Braces />
-                  <strong>
-                    Software
-                    <br />
-                    engineering
-                  </strong>
-                </div>
-                <div className="skill-branches">
-                  {skillGroups.map((group, i) => {
-                    const Icon = skillIcons[i];
-                    return (
-                      <Button key={group.name} variant="ghost" className={`skill-node ${skill === i ? 'is-active' : ''}`} aria-pressed={skill === i} onMouseEnter={() => setSkill(i)} onFocus={() => setSkill(i)} onClick={() => setSkill(i)}>
-                        {Icon && <Icon />}
-                        <span className="text-ellipsis overflow-hidden">{group.name}</span>
-                        <ArrowUpRight />
-                      </Button>
-                    );
-                  })}
-                </div>
-              </div>
-              <div className="skill-detail" aria-live="polite">
-                <span className="eyebrow">{activeGroup?.name}</span>
-                <p className="skill-summary">{activeGroup?.summary}</p>
-                <div className="technology-list">
-                  {activeGroup?.technologies.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
+          <div className="skills-grid">
+            {skillGroups.map((group, i) => {
+              const Icon = skillIcons[i] ?? Code2;
+              return (
+                <Reveal key={group.name} delay={i * 0.05} rise={24}>
+                  <article className="skill-card">
+                    <div className="skill-card-meta">
+                      <span className="skill-icon">
+                        <Icon />
+                      </span>
+                      <span className="skill-card-index">{String(i + 1).padStart(2, '0')}</span>
+                    </div>
+                    <h3>{group.name}</h3>
+                    <p>{group.summary}</p>
+                    <DrawLine className="skill-card-divider" />
+                    <div className="technology-list">
+                      {group.technologies.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -372,26 +360,27 @@ export default function Sections() {
             <Label number="07">EXPERIENCE</Label>
             <div className="section-heading">
               <SlideText as="h2" when="view" segments={[{ text: 'Every chapter\n' }, { text: 'added a new perspective.', className: 'text-muted-foreground' }]} />
-              <p className="section-intro">Open a role to read what I worked on.</p>
+              <p className="section-intro">Work across enterprise software, banking, and payments—building tools people rely on.</p>
             </div>
           </Reveal>
           <div className="experience-list">
+            <ScrollProgressLine className="experience-rail" />
             {experience.map((role, i) => (
-              <Reveal key={role.company}>
-                <details className="experience-row" open={i === 0}>
-                  <summary>
-                    <span className="experience-title">
-                      <strong>{role.role}</strong>
-                      <span>{role.company}</span>
-                    </span>
-                    <span className="experience-location">{role.location}</span>
-                    <ChevronDown />
-                  </summary>
-                  <div className="experience-detail">
-                    <p>{role.detail}</p>
+              <Reveal key={role.company} delay={i * 0.05} className="experience-row">
+                <article className="experience-card">
+                  <div className="experience-card-meta">
+                    <span>CHAPTER {String(i + 1).padStart(2, '0')}</span>
+                    <span>{role.location}</span>
+                  </div>
+                  <div className="experience-card-content">
+                    <div className="experience-card-copy">
+                      <h3>{role.role}</h3>
+                      <p className="experience-company">{role.company}</p>
+                      <p className="experience-detail">{role.detail}</p>
+                    </div>
                     {experienceImages[role.company] && <img className="experience-image" src={experienceImages[role.company]} alt="" loading="lazy" decoding="async" />}
                   </div>
-                </details>
+                </article>
               </Reveal>
             ))}
           </div>
