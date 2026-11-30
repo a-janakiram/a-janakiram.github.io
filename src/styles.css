@@ -238,7 +238,7 @@ html.theme-transition *::after {
 .hero-copy { width: min(590px, 46vw); text-align: left; }
 .hero-heading { margin: 18px 0 14px; font-size: clamp(36px, 4.8vw, 68px); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
 .hero-title { display: block; text-align: left; }
-.hero-name { margin: 0; font-family: var(--font-name); font-size: clamp(34px, min(3.6vw, 6.4svh), 58px); font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.hero-name { margin: 0; font-family: var(--font-name); font-size: 26px; font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; white-space: nowrap; }
 .hero-name .slide-mask { clip-path: inset(-0.3em -0.5em -0.4em -0.5em); }
 .hero-name .slide-inner { transform-origin: 0 100%; animation: name-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
@@ -377,7 +377,7 @@ html.theme-transition *::after {
 /* Name: the real text is HeroName (fixed, follows the two slots); the slots only reserve text-sized space and stay invisible */
 .name-slot { display: block; width: fit-content; visibility: hidden; pointer-events: none; }
 .about-text { position: relative; }
-.about-name { margin-bottom: clamp(14px, 2.2svh, 22px); font-family: var(--font-name); font-size: clamp(28px, 2.7vw, 38px); font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.about-name { margin-bottom: clamp(14px, 2.2svh, 22px); font-family: var(--font-name); font-size: 20px; font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; white-space: nowrap; }
 /* The slots reserve room for the icons that sit after the name (.name-links, in em of the name's own font size) */
 .name-slot::after { content: ''; display: inline-block; width: 3.6em; }
 .flight-name { position: absolute; top: 0; left: 0; z-index: 5; width: max-content; transform-origin: 0 0; pointer-events: none; visibility: hidden; will-change: transform, opacity; }
@@ -670,7 +670,7 @@ html.theme-transition *::after {
   /* Mobile order: picture first, then the name and its icons, then the intro */
   .hero-slot { order: 1; width: min(100%, 440px); margin: 0 auto; }
   .hero-title { order: 2; margin-top: 14px; align-self: center; text-align: center; }
-  .hero-name { font-size: clamp(32px, 9vw, 42px); }
+  .hero-name { font-size: 26px; }
   .hero-copy { order: 3; width: auto; max-width: 600px; padding-top: 0; margin: 22px auto 0; text-align: center; }
   .hero-heading { margin-top: 18px; font-size: clamp(36px, 9vw, 52px); }
   .hero-subtitle { text-align: center; }

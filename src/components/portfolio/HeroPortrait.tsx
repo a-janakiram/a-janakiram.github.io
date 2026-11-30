@@ -8,14 +8,17 @@ const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 // One portrait that travels from the hero into the About section. It is fixed to the viewport and follows an empty
 // "slot" in each section: [data-portrait-slot="hero"] and [data-portrait-slot="about"]. While the page scrolls it
 // blends the two slot rectangles (position and size), so it reads as the same picture gliding into the next section.
-// On the way it floats along an arc, leans in 3D and casts a deeper shadow. On wide screens it exits through the right
-// edge, turns around out of sight and re-enters from the left already mirrored. The picture is never warped.
+// On the way it floats along an arc, leans in 3D and casts a deeper shadow. On wide screens it wraps around the screen:
+// as it leaves through the right edge a mirrored twin enters from the left, so the two halves always add up to one
+// picture, and the twin carries on to About. The picture is never warped.
 // Everything follows scroll progress; reduced motion just swaps slots.
 export function HeroPortrait() {
   const root = useRef<HTMLDivElement>(null);
+  const twinRoot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current;
+    const twin = twinRoot.current;
     if (!el) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
@@ -39,53 +42,32 @@ export function HeroPortrait() {
       const height = lerp(from.height, target.height, t);
       const width = lerp(from.width, target.width, t);
       const wide = window.innerWidth > 860;
-      // Wide screens: the photo leaves through the right edge, turns around while it is out of sight, and comes back in
-      // from the left edge, already mirrored, to settle in About. Narrow screens (stacked layout) and reduced motion
-      // keep one orientation and simply glide.
-      const exits = !!to && wide && !reduce.matches;
-      let x = lerp(from.left, target.left, t);
-      let lift = reduce.matches ? 0 : Math.sin(t * Math.PI);
-      let lean = lift * -14;
-      let turn = lift * Math.sin(t * Math.PI * 2) * 2.5;
-      let flip = wide ? smooth(clamp((t - 0.38) / 0.24)) : 0;
-      if (exits) {
-        const p = clamp(window.scrollY / Math.max(target.top + window.scrollY - (viewport - target.height) / 2, 1));
-        const outRight = window.innerWidth + 60;
-        const outLeft = -width - 60;
-        const leave = 0.38;
-        const enter = 0.62;
-        if (p < leave) {
-          const u = p / leave;
-          x = lerp(from.left, outRight, u * u);
-          lift = u;
-          lean = -12 * u;
-        } else if (p < enter) {
-          // Out of sight: park at the edge it will return from and turn around
-          x = p < (leave + enter) / 2 ? outRight : outLeft;
-          lift = 0;
-          lean = 0;
-        } else {
-          const u = (p - enter) / (1 - enter);
-          x = lerp(outLeft, target.left, 1 - Math.pow(1 - u, 3));
-          lift = 1 - u;
-          lean = 12 * (1 - u);
-        }
-        turn = 0;
-        flip = smooth(clamp((p - leave) / (enter - leave)));
-      }
-      // Lift: the photo rides a shallow arc, so it rises and floats over the page instead of sliding in a straight line.
+      // Wide screens: the photo travels off the right edge while a mirrored twin (the clone) enters from the left at
+      // the same moment, one viewport width behind, so a face half past the right edge is half visible on the left.
+      // The twin carries on to About. Narrow screens (stacked layout) and reduced motion keep one orientation.
+      const wraps = !!to && wide && !reduce.matches;
+      const lift = reduce.matches ? 0 : Math.sin(t * Math.PI);
       const y = lerp(from.top, target.top, t) - lift * height * 0.05;
-      el.style.width = `${width.toFixed(1)}px`;
-      el.style.height = `${height.toFixed(1)}px`;
-      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      // The picture itself is never distorted, so any frame you stop on looks natural: it leans into the direction of
-      // travel in 3D, grows slightly and throws a deeper shadow while it moves.
-      el.style.setProperty('--lift', lift.toFixed(3));
-      el.style.setProperty('--lean', lean.toFixed(2));
-      el.style.setProperty('--flight-turn', turn.toFixed(3));
-      el.style.setProperty('--flip', flip.toFixed(3));
-      el.classList.toggle('is-offscreen', y + height < 0 || y > viewport || x > window.innerWidth || x + width < 0);
-      el.classList.add('is-ready');
+      const x = lerp(from.left, wraps ? window.innerWidth + target.left : target.left, t);
+      const flip = !wraps && wide ? smooth(clamp((t - 0.38) / 0.24)) : 0;
+      const place = (node: HTMLElement, left: number, turned: number) => {
+        node.style.width = `${width.toFixed(1)}px`;
+        node.style.height = `${height.toFixed(1)}px`;
+        node.style.transform = `translate3d(${left.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        // The picture itself is never distorted, so any frame you stop on looks natural: it leans into the direction
+        // of travel in 3D, grows slightly and throws a deeper shadow while it moves.
+        node.style.setProperty('--lift', lift.toFixed(3));
+        node.style.setProperty('--lean', (lift * -14).toFixed(2));
+        node.style.setProperty('--flight-turn', (wraps ? 0 : lift * Math.sin(t * Math.PI * 2) * 2.5).toFixed(3));
+        node.style.setProperty('--flip', turned.toFixed(3));
+        node.classList.toggle('is-offscreen', y + height < 0 || y > viewport || left > window.innerWidth || left + width < 0);
+        node.classList.add('is-ready');
+      };
+      place(el, x, flip);
+      if (twin) {
+        if (wraps) place(twin, x - window.innerWidth, 1);
+        twin.classList.toggle('is-off', !wraps);
+      }
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -109,11 +91,13 @@ export function HeroPortrait() {
   // The portrait is not clickable, so pointer position drives a subtle tilt without adding a hover highlight.
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
+    const twin = twinRoot.current;
+    if (!el || !twin) return;
     if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let frame = 0;
     const target = { x: 0, y: 0 };
     const tilt = { x: 0, y: 0 };
+    const nodes = [el, twin];
 
     const tick = () => {
       tilt.x += (target.x - tilt.x) * 0.12;
@@ -124,19 +108,28 @@ export function HeroPortrait() {
         tilt.y = target.y;
         frame = 0;
         if (target.x === 0 && target.y === 0) {
-          el.style.removeProperty('--tx');
-          el.style.removeProperty('--ty');
+          nodes.forEach((node) => {
+            node.style.removeProperty('--tx');
+            node.style.removeProperty('--ty');
+          });
         }
         return;
       }
-      el.style.setProperty('--tx', tilt.x.toFixed(3));
-      el.style.setProperty('--ty', tilt.y.toFixed(3));
+      nodes.forEach((node) => {
+        node.style.setProperty('--tx', tilt.x.toFixed(3));
+        node.style.setProperty('--ty', tilt.y.toFixed(3));
+      });
       frame = requestAnimationFrame(tick);
     };
     const move = (event: PointerEvent) => {
-      const box = el.getBoundingClientRect();
-      const inside = !el.classList.contains('is-offscreen') && box.width > 0 && event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-      if (inside) {
+      // Whichever copy is on screen (and not mid-wrap on the left edge twin) receives the pointer
+      const shown = nodes.find((node) => {
+        if (node.classList.contains('is-offscreen') || node.classList.contains('is-off')) return false;
+        const rect = node.getBoundingClientRect();
+        return rect.width > 0 && event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      });
+      if (shown) {
+        const box = shown.getBoundingClientRect();
         target.x = ((event.clientX - box.left) / box.width - 0.5) * 2;
         target.y = ((event.clientY - box.top) / box.height - 0.5) * 2;
       } else {
@@ -166,6 +159,11 @@ export function HeroPortrait() {
       <div ref={root} className="flight-portrait">
         <div className="portrait-card" role="img" aria-label={photo.alt} style={cardVars}>
           <span className="portrait-art" aria-hidden="true" />
+        </div>
+      </div>
+      <div ref={twinRoot} className="flight-portrait" aria-hidden="true">
+        <div className="portrait-card" style={cardVars}>
+          <span className="portrait-art" />
         </div>
       </div>
     </>

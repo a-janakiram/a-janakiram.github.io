@@ -69,10 +69,10 @@ export function HeroName() {
       const x = lerp(startX, endX, t);
       const y = lerp(startY, endY, t);
       el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-      // Blend into the page: the name is a subtle mark in the hero and fades a little further in About; the icons beside
-      // it stay a touch stronger so they remain easy to find (CSS brings them to full strength on hover).
-      el.style.setProperty('--name-o', lerp(0.3, 0.14, t).toFixed(3));
-      el.style.setProperty('--links-o', lerp(0.6, 0.42, t).toFixed(3));
+      // Blend into the page: the name is fully readable in the hero and fades to a soft mark in About; the icons beside
+      // it follow, staying a touch stronger (CSS brings them to full strength on hover).
+      el.style.setProperty('--name-o', lerp(0.8, 0.55, t).toFixed(3));
+      el.style.setProperty('--links-o', lerp(0.8, 0.6, t).toFixed(3));
       const top = y - window.scrollY;
       const offscreen = top + baseH * scale < 0 || top > viewport;
       box.current = { x, y, w: baseW * scale, h: baseH * scale, shown: !offscreen };
