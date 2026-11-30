@@ -702,6 +702,15 @@ html.theme-transition *::after {
   .case-architecture .architecture-flow { flex-wrap: wrap; gap: 8px; }
   .case-architecture .flow-item { flex: 1 1 28%; }
   .custom-cursor { display: none; }
+  /* Mobile cards: a stronger edge, a slightly lifted fill, a colored top line and a deeper shadow, so each card
+     reads as its own surface instead of blending into the section */
+  .project-card, .skill-card, .principle-card, .ai-card, .impact-item, .experience-card {
+    border-color: color-mix(in oklch, var(--foreground) 20%, var(--border));
+    background: color-mix(in oklch, var(--card) 94%, var(--foreground));
+    box-shadow: inset 0 2px 0 color-mix(in oklch, var(--gold) 70%, transparent), 0 2px 4px oklch(0 0 0 / 0.1), 0 14px 30px oklch(0 0 0 / 0.16);
+  }
+  .projects-grid { gap: 22px; }
+  .skills-grid, .principles-grid, .ai-pillars { gap: 18px; }
 }
 
 @media (max-width: 560px) {

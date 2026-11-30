@@ -52,7 +52,9 @@ export function HeroPortrait() {
       el.style.setProperty('--flight-turn', (lift * Math.sin(t * Math.PI * 2) * 2.5).toFixed(3));
       // The turn to the mirrored picture happens in a short stretch mid-flight (eased at both ends), so most of the
       // journey shows the person face-on.
-      el.style.setProperty('--flip', smooth(clamp((t - 0.38) / 0.24)).toFixed(3));
+      // The stacked mobile layout keeps the same orientation in both sections, so only wide screens mirror it.
+      const mirrors = window.innerWidth > 860;
+      el.style.setProperty('--flip', mirrors ? smooth(clamp((t - 0.38) / 0.24)).toFixed(3) : '0');
       el.classList.toggle('is-offscreen', y + height < 0 || y > viewport);
       el.classList.add('is-ready');
     };
