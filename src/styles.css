@@ -639,6 +639,10 @@ html.theme-transition *::after {
 .custom-cursor[data-explore="true"] span { display: block; }
 .section-loading { min-height: 100svh; }
 
+/* Registered so the border gradient's angle can be animated (used by the mobile card edge below) */
+@property --card-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes card-edge { to { --card-angle: 360deg; } }
+
 
 .modify-opacity::after{
   content:'';position:absolute;top:0;left:0;right:0;bottom:0; background: rgba(0, 0, 0, 0.5);
@@ -702,12 +706,15 @@ html.theme-transition *::after {
   .case-architecture .architecture-flow { flex-wrap: wrap; gap: 8px; }
   .case-architecture .flow-item { flex: 1 1 28%; }
   .custom-cursor { display: none; }
-  /* Mobile cards: a stronger edge, a slightly lifted fill, a colored top line and a deeper shadow, so each card
-     reads as its own surface instead of blending into the section */
+  /* Mobile cards: a soft gradient line runs around each card's edge (a conic gradient painted on the border box and
+     rotated slowly), over a slightly lifted fill and a deeper shadow, so each card reads as its own surface */
   .project-card, .skill-card, .principle-card, .ai-card, .impact-item, .experience-card {
-    border-color: color-mix(in oklch, var(--foreground) 20%, var(--border));
-    background: color-mix(in oklch, var(--card) 94%, var(--foreground));
-    box-shadow: inset 0 2px 0 color-mix(in oklch, var(--gold) 70%, transparent), 0 2px 4px oklch(0 0 0 / 0.1), 0 14px 30px oklch(0 0 0 / 0.16);
+    border: 1px solid transparent;
+    background:
+      linear-gradient(color-mix(in oklch, var(--card) 94%, var(--foreground)), color-mix(in oklch, var(--card) 94%, var(--foreground))) padding-box,
+      conic-gradient(from var(--card-angle), color-mix(in oklch, var(--foreground) 14%, var(--border)) 0%, color-mix(in oklch, var(--gold) 70%, var(--border)) 14%, color-mix(in oklch, var(--violet) 55%, var(--border)) 28%, color-mix(in oklch, var(--foreground) 14%, var(--border)) 46%, color-mix(in oklch, var(--foreground) 14%, var(--border)) 60%, color-mix(in oklch, var(--gold) 55%, var(--border)) 78%, color-mix(in oklch, var(--foreground) 14%, var(--border)) 100%) border-box;
+    box-shadow: 0 2px 4px oklch(0 0 0 / 0.1), 0 14px 30px oklch(0 0 0 / 0.16);
+    animation: card-edge 9s linear infinite;
   }
   .projects-grid { gap: 22px; }
   .skills-grid, .principles-grid, .ai-pillars { gap: 18px; }
