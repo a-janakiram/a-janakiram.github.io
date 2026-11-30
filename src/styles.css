@@ -386,13 +386,13 @@ html.theme-transition *::after {
 .flight-name .hero-name { font-size: inherit; }
 /* The name and its icons share one row, so they travel (and scale) together. The name fades; the icons stay a little stronger. */
 .name-row { display: flex; align-items: center; gap: 0.7em; }
-.name-tilt { opacity: var(--name-o, 1); }
-.name-links { display: flex; align-items: center; gap: 0.3em; opacity: var(--links-o, 1); transition: opacity 0.25s; animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards 3s; }
-.name-links a, .name-links span { display: inline-flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em; border: 1px solid var(--border); border-radius: 50%; color: var(--foreground); pointer-events: auto; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+.name-tilt { opacity: var(--name-o, 1); pointer-events: auto; transition: opacity 0.25s; }
+.name-tilt:hover { opacity: 1; }
+.name-links { display: flex; align-items: center; gap: 0.12em; animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards 3s; }
+.name-links a, .name-links span { display: inline-flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em; border: 1px solid var(--border); border-radius: 50%; color: var(--foreground); opacity: var(--links-o, 1); pointer-events: auto; transition: opacity 0.25s, color 0.2s, border-color 0.2s, background 0.2s; }
+.name-links a:hover, .name-links span:hover { opacity: 1; }
 .name-links a:hover { color: var(--primary); border-color: var(--primary); background: color-mix(in oklch, var(--primary) 12%, transparent); }
-.name-links span.is-missing { opacity: 0.6; cursor: default; }
 .name-links svg { width: 0.62em; height: 0.62em; }
-.name-links:hover { opacity: 1; }
 /* Hover tilt (--tx/--ty from HeroName): a slight 3D lean toward the pointer with a small twist */
 .name-tilt { transform: perspective(700px) rotateX(calc(var(--ty, 0) * -9deg)) rotateY(calc(var(--tx, 0) * 12deg)) rotateZ(calc(var(--tx, 0) * var(--ty, 0) * -2deg)); transform-origin: 50% 60%; will-change: transform; }
 .about-copy .editorial-copy { margin: 28px 0 18px; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.65; color: var(--muted-foreground); }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Gitlab, Linkedin } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import { SlideText } from './SlideText';
 import { INTRO_MS } from './Loader';
 
@@ -193,14 +193,14 @@ export function HeroName() {
     };
   }, []);
 
-  // LinkedIn and GitLab destinations come from the same public config as the contact buttons; a missing one shows as
+  // LinkedIn and GitHub destinations come from the same public config as the contact buttons; a missing one shows as
   // a dimmed, non-clickable icon.
-  const [links, setLinks] = useState<{ linkedin: string | null; gitlab: string | null }>({ linkedin: null, gitlab: null });
+  const [links, setLinks] = useState<{ linkedin: string | null; github: string | null }>({ linkedin: null, github: null });
   useEffect(() => {
     const controller = new AbortController();
     fetch('/portfolio-config.json', { signal: controller.signal })
       .then((r) => r.json())
-      .then((c: { linkedin?: string | null; gitlab?: string | null }) => setLinks({ linkedin: c.linkedin ?? null, gitlab: c.gitlab ?? null }))
+      .then((c: { linkedin?: string | null; github?: string | null }) => setLinks({ linkedin: c.linkedin ?? null, github: c.github ?? null }))
       .catch(() => {});
     return () => controller.abort();
   }, []);
@@ -215,7 +215,7 @@ export function HeroName() {
           {(
             [
               ['LinkedIn', links.linkedin, Linkedin],
-              ['GitLab', links.gitlab, Gitlab],
+              ['GitHub', links.github, Github],
             ] as const
           ).map(([label, href, Icon]) =>
             href ? (
