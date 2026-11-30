@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { registerParallaxLayer, subscribeScrollProgress } from '@/lib/scroll-effects';
 
@@ -159,6 +159,38 @@ export function ScrollProgressLine({ className = '' }: { className?: string }) {
   }, []);
 
   return <span ref={ref} className={className} aria-hidden="true" />;
+}
+
+// A subtle skill line: a hairline track whose coloured fill grows from left to right, up to `level` percent, the first
+// time the card scrolls into view (100 fills the whole line). The fill is a transform, so it stays cheap.
+export function SkillMeter({ level, label }: { level: number; label: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [filled, setFilled] = useState(false);
+  const value = Math.min(Math.max(level, 0), 100);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setFilled(true);
+        observer.disconnect();
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="skill-meter" role="img" aria-label={`${label}: ${value}%`} style={{ '--level': value / 100 } as CSSProperties}>
+      <span className="skill-meter-track">
+        <span className={`skill-meter-fill ${filled ? 'is-filled' : ''}`} />
+      </span>
+      <span className="skill-meter-value" aria-hidden="true">
+        {value}%
+      </span>
+    </div>
+  );
 }
 
 export function Cursor() {

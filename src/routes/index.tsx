@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Braces, Menu, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ArrowDown, ArrowUpRight, Braces, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { tickerTechnologies } from '@/data/skills';
 import { AmbientBackground, Cursor } from '@/components/portfolio/Motion';
@@ -34,6 +34,8 @@ const links = [
   ['AI', 'ai'],
   ['Experience', 'experience'],
 ];
+
+const drawerLinks = [['Home', 'home'], ...links];
 
 function Portfolio() {
   const [lower, setLower] = useState(false);
@@ -84,6 +86,21 @@ function Portfolio() {
     return () => window.removeEventListener('keydown', key);
   }, []);
 
+  // While the drawer is open the page behind it does not scroll, and it closes if the window grows to desktop width.
+  useEffect(() => {
+    if (!menu) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = 'hidden';
+    const wide = window.matchMedia('(min-width: 861px)');
+    const close = () => wide.matches && setMenu(false);
+    wide.addEventListener('change', close);
+    return () => {
+      root.style.overflow = previous;
+      wide.removeEventListener('change', close);
+    };
+  }, [menu]);
+
   const navigate = () => {
     setLower(true);
     setMenu(false);
@@ -102,7 +119,7 @@ function Portfolio() {
           <Braces />
           JANAKIRAM<span>.</span>
         </a>
-        <nav id="main-navigation" className={menu ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+        <nav id="main-navigation" className="main-nav" aria-label="Main navigation">
           {links.map(([label, id]) => (
             <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'true' : undefined} onClick={navigate}>
               {label}
@@ -114,11 +131,41 @@ function Portfolio() {
         </nav>
         <div className="header-actions">
           <ThemeToggle />
-          <Button variant="ghost" size="icon" className="menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="main-navigation" onClick={() => setMenu(!menu)}>
-            {menu ? <X /> : <Menu />}
+          <Button variant="ghost" size="icon" className="menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="mobile-drawer" onClick={() => setMenu(!menu)}>
+            <span className="burger" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
           </Button>
         </div>
       </header>
+      <div className={menu ? 'drawer is-open' : 'drawer'}>
+        <div className="drawer-scrim" aria-hidden="true" onClick={() => setMenu(false)} />
+        <aside id="mobile-drawer" className="drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden={!menu}>
+          <div className="drawer-head">
+            <span>Menu</span>
+            <button type="button" className="drawer-close" aria-label="Close navigation" tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)}>
+              <X />
+            </button>
+          </div>
+          <nav className="drawer-nav" aria-label="Sections">
+            {drawerLinks.map(([label, id], i) => (
+              <a key={id} href={`#${id}`} className={`drawer-link ${active === id ? 'active' : ''}`} style={{ '--d': i } as CSSProperties} tabIndex={menu ? 0 : -1} aria-current={active === id ? 'true' : undefined} onClick={navigate}>
+                <span className="drawer-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="drawer-label">{label}</span>
+                <ArrowUpRight />
+              </a>
+            ))}
+          </nav>
+          <div className="drawer-foot">
+            <a href="#contact" className="drawer-cta" tabIndex={menu ? 0 : -1} onClick={navigate}>
+              Say hello <ArrowUpRight />
+            </a>
+            <span className="drawer-note">Chennai, India</span>
+          </div>
+        </aside>
+      </div>
       <main id="main">
         <div className="hero-sky" aria-hidden="true" />
         <HeroPattern />

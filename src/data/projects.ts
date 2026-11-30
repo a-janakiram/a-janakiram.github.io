@@ -127,6 +127,6 @@ export const impactMetrics = [
   { value: 30, suffix: '%', label: 'Better data accuracy', source: 'Payment operations dashboard' },
   { value: 50, suffix: '%', label: 'Smaller API payloads', source: 'Payment operations dashboard' },
   { value: 20, suffix: '%', label: 'Better API performance', source: 'Payment operations dashboard' },
-  { value: 300, prefix: '100 → ', suffix: '', label: 'Product rows per PDF export', source: 'Resumable PDF exports' },
+  { value: 300, suffix: '', label: 'Product rows per PDF export', source: 'Resumable PDF exports' },
   { value: 3, suffix: '', label: 'Exports running at once, at most', source: 'A deliberate limit to keep things steady' },
 ];

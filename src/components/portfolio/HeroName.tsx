@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Gitlab, Linkedin } from 'lucide-react';
 import { SlideText } from './SlideText';
 import { INTRO_MS } from './Loader';
 
@@ -68,8 +69,10 @@ export function HeroName() {
       const x = lerp(startX, endX, t);
       const y = lerp(startY, endY, t);
       el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-      // Blend into the page: fully opaque in the hero, a faint mark in About.
-      el.style.opacity = lerp(1, 0.15, t).toFixed(3);
+      // Blend into the page: the name is a subtle mark in the hero and fades a little further in About; the icons beside
+      // it stay a touch stronger so they remain easy to find (CSS brings them to full strength on hover).
+      el.style.setProperty('--name-o', lerp(0.3, 0.14, t).toFixed(3));
+      el.style.setProperty('--links-o', lerp(0.6, 0.42, t).toFixed(3));
       const top = y - window.scrollY;
       const offscreen = top + baseH * scale < 0 || top > viewport;
       box.current = { x, y, w: baseW * scale, h: baseH * scale, shown: !offscreen };
@@ -190,10 +193,42 @@ export function HeroName() {
     };
   }, []);
 
+  // LinkedIn and GitLab destinations come from the same public config as the contact buttons; a missing one shows as
+  // a dimmed, non-clickable icon.
+  const [links, setLinks] = useState<{ linkedin: string | null; gitlab: string | null }>({ linkedin: null, gitlab: null });
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/portfolio-config.json', { signal: controller.signal })
+      .then((r) => r.json())
+      .then((c: { linkedin?: string | null; gitlab?: string | null }) => setLinks({ linkedin: c.linkedin ?? null, gitlab: c.gitlab ?? null }))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
   return (
     <div ref={root} className="flight-name">
-      <div ref={tiltEl} className="name-tilt">
-        <SlideText as="p" className="hero-name" by="char" step={70} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
+      <div className="name-row">
+        <div ref={tiltEl} className="name-tilt">
+          <SlideText as="p" className="hero-name" by="char" step={70} delay={INTRO_MS + 150} segments={[{ text: 'Janakiram' }]} />
+        </div>
+        <div className="name-links">
+          {(
+            [
+              ['LinkedIn', links.linkedin, Linkedin],
+              ['GitLab', links.gitlab, Gitlab],
+            ] as const
+          ).map(([label, href, Icon]) =>
+            href ? (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                <Icon />
+              </a>
+            ) : (
+              <span key={label} className="is-missing" role="img" aria-label={`${label} (link coming soon)`} title={`${label} link coming soon`}>
+                <Icon />
+              </span>
+            ),
+          )}
+        </div>
       </div>
     </div>
   );

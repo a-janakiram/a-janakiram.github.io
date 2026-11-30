@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { profile } from '@/data/profile';
 
 const clamp = (value: number) => Math.min(Math.max(value, 0), 1);
@@ -8,7 +8,8 @@ const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 // One portrait that travels from the hero into the About section. It is fixed to the viewport and follows an empty
 // "slot" in each section: [data-portrait-slot="hero"] and [data-portrait-slot="about"]. While the page scrolls it
 // blends the two slot rectangles (position and size), so it reads as the same picture gliding into the next section.
-// Scroll progress adds a restrained paper-like flutter. Reduced motion skips the flutter and just swaps slots.
+// On the way it floats along an arc, leans in 3D, casts a deeper shadow and turns around, landing mirrored. The picture
+// is never warped. Everything follows scroll progress; reduced motion just swaps slots.
 export function HeroPortrait() {
   const root = useRef<HTMLDivElement>(null);
 
@@ -35,15 +36,23 @@ export function HeroPortrait() {
       }
       const target = to ?? from;
       const x = lerp(from.left, target.left, t);
-      const y = lerp(from.top, target.top, t);
-      const width = lerp(from.width, target.width, t);
       const height = lerp(from.height, target.height, t);
+      // Lift: 0 at both ends and 1 mid-flight. The photo rides a shallow arc, so it rises, floats over the page and
+      // settles into its place instead of sliding along a straight line.
+      const lift = reduce.matches ? 0 : Math.sin(t * Math.PI);
+      const y = lerp(from.top, target.top, t) - lift * height * 0.05;
+      const width = lerp(from.width, target.width, t);
       el.style.width = `${width.toFixed(1)}px`;
       el.style.height = `${height.toFixed(1)}px`;
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      const flutter = reduce.matches ? 0 : Math.sin(t * Math.PI * 2) * Math.sin(t * Math.PI);
-      el.style.setProperty('--flight-turn', (flutter * 7).toFixed(3));
-      el.style.setProperty('--flight-fold', (flutter * 9).toFixed(3));
+      // The picture itself is never distorted, so any frame you stop on looks natural: it leans into the direction of
+      // travel in 3D, grows slightly, throws a deeper shadow while floating, and rolls a few degrees like a swing.
+      el.style.setProperty('--lift', lift.toFixed(3));
+      el.style.setProperty('--lean', (lift * -14).toFixed(2));
+      el.style.setProperty('--flight-turn', (lift * Math.sin(t * Math.PI * 2) * 2.5).toFixed(3));
+      // The turn to the mirrored picture happens in a short stretch mid-flight (eased at both ends), so most of the
+      // journey shows the person face-on.
+      el.style.setProperty('--flip', smooth(clamp((t - 0.38) / 0.24)).toFixed(3));
       el.classList.toggle('is-offscreen', y + height < 0 || y > viewport);
       el.classList.add('is-ready');
     };
@@ -120,12 +129,12 @@ export function HeroPortrait() {
   }, []);
 
   const photo = profile.about;
+  const cardVars = { '--img-light': `url(${photo.light})`, '--img-dark': `url(${photo.dark})` } as CSSProperties;
   return (
     <>
       <div ref={root} className="flight-portrait">
-        <div className="portrait-card">
-          <img className="portrait-light" src={photo.light} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" fetchPriority="high" style={{ objectPosition: photo.objectPosition }} />
-          <img className="portrait-dark" src={photo.dark} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" fetchPriority="high" style={{ objectPosition: photo.objectPosition }} />
+        <div className="portrait-card" role="img" aria-label={photo.alt} style={cardVars}>
+          <span className="portrait-art" aria-hidden="true" />
         </div>
       </div>
     </>

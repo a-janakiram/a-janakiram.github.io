@@ -7,7 +7,7 @@ import { experience } from '@/data/experience';
 import { skillGroups, principles } from '@/data/skills';
 import { aiSection } from '@/data/ai';
 import { experienceImages, projectImages, sceneImages } from '@/data/images';
-import { Counter, DrawLine, Parallax, Reveal, ScrollProgressLine, Tilt } from './Motion';
+import { Counter, DrawLine, Parallax, Reveal, ScrollProgressLine, SkillMeter, Tilt } from './Motion';
 import { CodeLinesArt, ContourArt, DotGridArt, HorizonArt } from './SectionArt';
 import { Scene } from './Scene';
 import { WorkspaceVisual } from './WorkspaceVisual';
@@ -184,7 +184,7 @@ export default function Sections() {
               return (
                 <Reveal key={project.id} className={wide ? 'featured-project' : ''} delay={(i % 2) * 0.08} rise={40}>
                   <Tilt className={`project-card ${wide ? 'featured' : ''} ${closesOddRow ? 'wide-start' : ''}`}>
-                    <Button variant="ghost" className="project-open" aria-label={`Read the story: ${project.title}`} onClick={() => setSelected(project)}>
+                    <Button variant="ghost" className="project-open !h-auto" aria-label={`Read the story: ${project.title}`} onClick={() => setSelected(project)}>
                       <ProjectVisual project={project} />
                       <div className="project-info">
                         <div className="project-meta">
@@ -297,7 +297,7 @@ export default function Sections() {
                     </div>
                     <h3>{group.name}</h3>
                     <p>{group.summary}</p>
-                    <DrawLine className="skill-card-divider" />
+                    <SkillMeter level={group.level} label={`${group.name} proficiency`} />
                     <div className="technology-list">
                       {group.technologies.map((tech) => (
                         <span key={tech}>{tech}</span>
