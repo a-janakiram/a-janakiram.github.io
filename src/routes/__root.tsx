@@ -8,11 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
-import { themeBootstrapScript } from "../lib/theme";
+import { themeInitScript } from "../lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -39,9 +38,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -79,24 +75,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Janakiram — Software Engineer" },
-      { name: "description", content: "Software engineering, thoughtful applications, and resilient cloud systems." },
+      { title: "Janakiram - Software Engineer" },
+      { name: "description", content: "Full-stack software engineering: friendly, dependable web applications." },
       { name: "author", content: "Janakiram" },
-      { property: "og:title", content: "Janakiram — Software Engineer" },
-      { property: "og:description", content: "Software engineering, thoughtful applications, and resilient cloud systems." },
+      { name: "color-scheme", content: "dark light" },
+      { property: "og:title", content: "Janakiram - Software Engineer" },
+      { property: "og:description", content: "Full-stack software engineering: friendly, dependable web applications." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
 
     ],
+    scripts: [{ children: themeInitScript }],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Sacramento&family=Viga&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -107,9 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript() }} />
         <HeadContent />
       </head>
       <body>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder image: layered hills at dawn">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b3d"/>
+      <stop offset="0.5" stop-color="#6a3f6b"/>
+      <stop offset="0.85" stop-color="#ff8b5e"/>
+      <stop offset="1" stop-color="#ffc9a8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff1e6"/>
+      <stop offset="0.45" stop-color="#ffd0b0"/>
+      <stop offset="1" stop-color="#ffd0b0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1080" cy="640" r="320" fill="url(#sun)"/>
+  <circle cx="1080" cy="640" r="92" fill="#fff1e6"/>
+  <path d="M0 680 C180 600 360 640 560 590 S940 520 1180 590 1440 560 1600 600 V1000 H0Z" fill="#b25d6a" opacity="0.75"/>
+  <path d="M0 760 C220 690 420 740 650 690 S1040 640 1260 700 1480 690 1600 720 V1000 H0Z" fill="#7a416a"/>
+  <path d="M0 850 C260 790 460 840 720 800 S1120 760 1340 820 1520 810 1600 830 V1000 H0Z" fill="#412c55"/>
+  <path d="M0 930 C300 890 520 930 800 905 S1240 880 1600 920 V1000 H0Z" fill="#1a1b3d"/>
+</svg>

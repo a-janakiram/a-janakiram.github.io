@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder image: flowing waves">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9bd"/>
+      <stop offset="0.5" stop-color="#ff9a6c"/>
+      <stop offset="1" stop-color="#6a3f6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <path d="M0 420 C240 300 460 520 760 400 S1280 300 1600 420 V1000 H0Z" fill="#ff8b5e" opacity="0.7"/>
+  <path d="M0 520 C260 420 520 620 820 500 S1300 420 1600 540 V1000 H0Z" fill="#c8566a" opacity="0.8"/>
+  <path d="M0 620 C300 540 560 720 880 610 S1320 540 1600 650 V1000 H0Z" fill="#7a416a"/>
+  <path d="M0 730 C320 660 600 820 920 720 S1360 660 1600 760 V1000 H0Z" fill="#412c55"/>
+  <path d="M0 850 C340 790 640 920 960 840 S1400 790 1600 870 V1000 H0Z" fill="#1a1b3d"/>
+</svg>

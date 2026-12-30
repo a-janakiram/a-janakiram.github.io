@@ -1,14 +1,4 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
-
-- Keep portfolio content in typed data modules and contact/resume destinations in a public JSON configuration so updates do not require layout changes.
-- Lazy-load the abstract R3F sculpture behind a client mount gate and lower content behind intersection observation to keep initial rendering lightweight.
-- Use global semantic CSS tokens for all presentation and read the same tokens into the 3D palette to maintain a coherent visual system.
+- Keep portfolio content in typed data modules (`src/data/`, including `profile.ts` for the cut-out photo and `ai.ts`) and contact/resume destinations in a public JSON configuration so updates do not require layout changes.
+- The hero is an editorial layout (copy, actions and the subtle name on the left, portrait on the right). A single fixed portrait (`HeroPortrait`, with a subtle hover tilt) follows empty `data-portrait-slot` elements in the hero and About sections and blends between them on scroll, floating along an arc with a 3D lean and deeper shadow (the picture is never warped); on wide screens it wraps around the screen: as it leaves through the right edge a mirrored twin enters from the left at the same moment, and the twin lands in About (narrow screens and reduced motion keep one orientation and just glide); the name (`HeroName`) does the same with `data-name-slot` elements, sliding left, shrinking and fading slightly in About; `HeroPattern` is a scroll-driven background pattern (nothing moves on its own); three floating icons (`HeroIcons`) scatter away as the hero scrolls out. Toolkit cards carry a `SkillMeter` line that fills to each group's `level` (`src/data/skills.ts`). Sections after About are layered `.sheet`s, linked by `Scene` pictures (placeholders from `src/data/images.ts`) that the next section slides over. The R3F workspace scene (`HeroScene`) is lazy-loaded behind `WorkspaceVisual` in the AI section, gated on viewport, pointer, reduced-motion and WebGL support, with a static SVG fallback. Lower content loads behind intersection observation.
+- Use global semantic CSS tokens (light in `:root`, dark in `.dark`) for all presentation and read the same tokens (`--scene-*`) into the 3D palette to maintain a coherent visual system.
+- Use `<Parallax>` (transform-only, disabled on small screens and for reduced motion) for scroll depth; do not add scroll-jacking or smooth-scroll libraries.
