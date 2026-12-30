@@ -1,31 +1,51 @@
 # Janakiram — Full-Stack Software Engineer
 
-I'm based in Chennai, India. I build web applications that help people spend less time on repetitive work, from checking payment details to tracking company equipment.
+[View my portfolio](https://a-janakiram.github.io/) · [LinkedIn](https://linkedin.com/in/a-janakiram) · [Email me](mailto:janakiram.dev.aj@gmail.com)
+
+I'm a full-stack software engineer based in Chennai, India. I build web applications for people who work with product catalogues, payments, and company assets. A question I often ask is: **What happens to someone's work if the connection drops halfway through?**
 
 I started in industrial engineering and worked in customer operations at Amazon before moving into software development. Today, I build enterprise applications and cloud services at EBM-Papst India.
 
+## Results at a glance
+
+| Project | What changed |
+| --- | --- |
+| Product catalogue exports | **3×** as many product rows per PDF, from 100 to 300 |
+| Employee asset tracking | **About 80% less** manual work |
+| Payment operations | **45% less** manual processing time and **30% better** data accuracy |
+
 ## Selected work
 
-### Product tools at EBM-Papst
+### Resumable PDF exports · EBM-Papst
 
-Large product catalogues used to time out during PDF exports. I moved the work into the background so users can reload the page without losing progress. Each export now handles **300 product rows, up from 100**.
+Large catalogue exports used to time out. I moved PDF generation into background jobs and gave users a way to see whether an export is queued, running, waiting for them to sign in, or ready to download.
 
-I also built a tool that helps marketing teams worldwide find replacement products and redesigned bulk calculations so one failed calculation doesn't stop the rest.
+Users can reload the page without losing progress. If they request the same export again, the application reuses the finished PDF. I limited processing to three simultaneous exports to keep the workload predictable.
 
-### Company asset tracking
+### Product selection and asset tracking · EBM-Papst
 
-I moved employee asset tracking into one online tool at EBM-Papst, cutting manual work by **about 80%**.
+- **Product calculations:** I grouped calculations into batches so one failed product doesn't stop the rest. Results stay in the original order, and the application distinguishes a service outage from a search with no matches.
+- **Replacement finder:** I built a tool that helps marketing teams worldwide use existing catalogue data to find suitable replacement products.
+- **Asset tracking:** I brought employee equipment records into one online tool, replacing much of the manual tracking process.
 
 ### Payments and banking
 
-At Surfboard Payments, I built a dashboard that automated customer verification and helped the team process payments. It reduced manual processing time by **45%** and improved data accuracy by **30%**.
+As a frontend developer at **Surfboard Payments**, I built an internal dashboard for payment processing and automated customer verification checks. I also cut the amount of data exchanged with the API by **50%**.
 
-At Intellect Design Arena, I delivered web banking features for Emirates National Bank, taking each change from the initial requirements through testing, approval, and integration.
+As a software consultant at **Intellect Design Arena**, I delivered web banking features for Emirates National Bank. I worked with stakeholders to clarify each request, then took it through development, testing, approval, and integration.
 
-### Plotza
+### Plotza · Client project
 
-I built and maintain a property listing platform for a client. Visitors can browse plots and find the right person to contact. The client's team can manage listings and users independently.
+I built a property listing platform where visitors can browse plots and contact the right person about a listing. The client's team manages listings and users independently. I maintain the application, database, and hosting.
+
+## How I work
+
+I use **Angular and TypeScript** for enterprise applications and **React and Express.js** for projects like Plotza. For catalogue exports, I used **AWS Lambda** to process jobs, **DynamoDB** to track progress, and **S3** to store finished PDFs.
+
+I use GitHub Copilot to explore ideas, draft prototypes, and refactor code. I review the changes and test the cases people are likely to run into, such as an expired session during a long export or a single failed calculation in a large batch.
 
 ## Get in touch
+
+If you're working on a product that involves complex workflows, I'd be happy to hear about the problem you're solving.
 
 [Email](mailto:janakiram.dev.aj@gmail.com) · [LinkedIn](https://linkedin.com/in/a-janakiram) · [GitHub](https://github.com/a-janakiram)
