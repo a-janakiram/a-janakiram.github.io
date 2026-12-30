@@ -60,11 +60,11 @@ Every scene, project card and experience row uses a placeholder SVG from `public
 
 ### Profile photo
 
-The portrait appears in the hero and slides down into the About section, so it sits on a warm gradient card (`--portrait-a` / `--portrait-b` in `src/styles.css`). A **cut-out** (PNG or WebP with a transparent background) works best because the person then stands on the card; a normal photo also works, because it is fitted to the card.
+The portrait appears in the hero and slides down into the About section as a transparent **cut-out** (PNG or WebP). The `--portrait-blend-mask` token in `src/styles.css` fades the lower torso into the page in both themes, leaving the face and collar intact without editing the source photos. The portrait has no shadow at rest; a deeper shadow appears during its scroll-driven flight.
 
 1. Remove the background from your photo (remove.bg, Photoshop, Canva, Figma…) and export a transparent PNG/WebP, portrait 4:5, about 800 × 1000 px, ideally under 150 KB.
 2. Put it in `public/images/`.
-3. In `src/data/profile.ts`, change `src`, `alt`, `width` and `height` (and `objectPosition` if the crop needs adjusting).
+3. In `src/data/profile.ts`, set `light` and `dark` to the theme-specific photo paths and update `src`, `alt`, `width` and `height`. The portrait fits each photo without cropping.
 
 `public/images/profile-cutout-placeholder.svg` is only a placeholder.
 
@@ -75,7 +75,7 @@ The portrait appears in the hero and slides down into the About section, so it s
 
 ## Design system
 
-- **Palette** (`src/styles.css`, tokens in `:root` for light and `.dark` for dark): both themes share one coral accent (`#FF8B5E`). Dark uses coral actions (with peach `#FFC9A8`) on a deep midnight navy background (`#0E1527`). Light uses deep ink (`#1A1626`) for text and buttons on warm paper (`#F7F5EF`), with coral as a highlighter for marks, dots and the star, since coral cannot carry small text on a light background.
+- **Palette** (`src/styles.css`, tokens in `:root` for light and `.dark` for dark): light uses deep ink (`#1A1626`) on light ivory-grey (`#EEEDE9`), with stone-grey accents (`#8B8982`), soft stone highlights (`#C6C3BA`) and neutral ambient light instead of coloured glows. The portrait's lower-torso fade keeps the shirt blended into the lighter surface. Dark uses purple actions (`#9147FF`) and cyan accents on pure black (`#000000`). The scene statement accent is theme-aware: pale stone in light mode and the existing peach in dark mode.
 - **Themes**: the site opens in dark mode; the toggle in the header saves a visitor's choice in `localStorage` (`theme`), which then wins on later visits. An inline script in `src/routes/__root.tsx` applies it before first paint, so there is no flash.
 - **Fonts**: Excon (display: name, headings, large numbers; free for commercial use, self-hosted from `public/fonts/`), Viga (card titles, tagline, logo) and Josefin Sans (body text), both from Google Fonts.
 - The 3D workspace scene reads the `--scene-*` tokens, so it follows the active theme.
