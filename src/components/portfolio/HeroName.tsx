@@ -198,7 +198,7 @@ export function HeroName() {
   const [links, setLinks] = useState<{ linkedin: string | null; github: string | null }>({ linkedin: null, github: null });
   useEffect(() => {
     const controller = new AbortController();
-    fetch('/portfolio-config.json', { signal: controller.signal })
+    fetch(`${import.meta.env.BASE_URL}portfolio-config.json`, { signal: controller.signal })
       .then((r) => r.json())
       .then((c: { linkedin?: string | null; github?: string | null }) => setLinks({ linkedin: c.linkedin ?? null, github: c.github ?? null }))
       .catch(() => {});

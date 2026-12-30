@@ -12,9 +12,9 @@ export const profile = {
   name: 'Janakiram',
   about: {
     // One picture per theme (the matching one is shown by CSS). `src` is the default.
-    src: '/images/my_pic_dark_theme.png',
-    light: '/images/my_pic_light_theme.png',
-    dark: '/images/my_pic_dark_theme.png',
+    src: `${import.meta.env.BASE_URL}images/my_pic_dark_theme.png`,
+    light: `${import.meta.env.BASE_URL}images/my_pic_light_theme.png`,
+    dark: `${import.meta.env.BASE_URL}images/my_pic_dark_theme.png`,
     alt: 'Portrait of Janakiram, a software engineer based in Chennai',
     width: 864,
     height: 1152,

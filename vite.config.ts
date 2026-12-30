@@ -14,6 +14,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
   // Prerendering starts a Vite preview that re-reads this file, so the static-site settings must apply to it too.
   const staticSite = mode !== "server" && (building || Boolean(isPreview));
   return {
+    base: process.env["PAGES_BASE_PATH"] || "/",
     plugins: [
       tailwindcss(),
       tsConfigPaths({ projects: ["./tsconfig.json"] }),

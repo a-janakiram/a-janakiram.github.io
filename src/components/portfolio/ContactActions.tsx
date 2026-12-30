@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 type Config = { email: string | null; linkedin: string | null; github: string | null; resume: string | null };
 export function ContactActions({ compact = false, resumeOnly = false }: { compact?: boolean; resumeOnly?: boolean }) {
  const [config, setConfig] = useState<Config | null>(null); const [missing, setMissing] = useState<string | null>(null);
- useEffect(() => { const controller = new AbortController(); fetch('/portfolio-config.json', { signal: controller.signal }).then(r => r.json()).then(setConfig).catch(() => {}); return () => controller.abort(); }, []);
+ useEffect(() => { const controller = new AbortController(); fetch(`${import.meta.env.BASE_URL}portfolio-config.json`, { signal: controller.signal }).then(r => r.json()).then(setConfig).catch(() => {}); return () => controller.abort(); }, []);
  const choices = resumeOnly ? [{ key: 'resume' as const, label: 'Download Resume', icon: Download }] : [{ key: 'email' as const, label: 'Get in Touch', icon: Mail }, { key: 'linkedin' as const, label: 'LinkedIn', icon: Linkedin }, { key: 'github' as const, label: 'GitHub', icon: Github }, { key: 'resume' as const, label: 'Download Resume', icon: Download }];
  return <><div className={`contact-actions ${compact ? 'compact' : ''}`}>{choices.map(({ key, label, icon: Icon }, i) => {
   const raw = config?.[key]; const url = raw && (key === 'email' ? `mailto:${raw}` : raw);

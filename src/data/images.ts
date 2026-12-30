@@ -1,6 +1,6 @@
 // Placeholder pictures. Replace the files in /public/images/placeholders (keep the names, or change the paths below)
 // with real photos or illustrations; nothing else needs to change. Wide 16:10 images around 2400 px work best.
-const scene = (name: string) => `/images/placeholders/scene-${name}`;
+const scene = (name: string) => `${import.meta.env.BASE_URL}images/placeholders/scene-${name}`;
 
 export const sceneImages = {
   // work: { src: scene('desk'), alt: 'Placeholder image of a desk with a monitor and a lamp' },
@@ -21,7 +21,7 @@ export const sceneImages = {
 
 // One illustration per project, shown inside the opened case study (not on the cards). Files live in /public/images,
 // named project-<id>.svg. Replace a file (keep the name, or change the path here) to use your own picture.
-const project = (id: string) => `/images/project-${id}.svg`;
+const project = (id: string) => `${import.meta.env.BASE_URL}images/project-${id}.svg`;
 
 export const projectImages: Record<string, { src: string; alt: string }> = {
   "async-pdf": { src: project("async-pdf"), alt: "Illustration: export jobs queue up, run in the cloud and produce a finished PDF" },
