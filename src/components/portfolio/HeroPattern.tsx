@@ -1,9 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 
-// A quiet pattern behind the hero: a field of small plus marks and a few faint wave lines. Nothing moves on its own:
-// scrolling translates the layers (--ps is the scroll distance in px, written on the container; the CSS turns it into
-// transform only). Each wave line slides sideways at its own (large) rate and drifts up or down, so the waves visibly
-// run as you scroll. The paths are long enough to cover the largest slide (rate x 1080px of scroll).
+// One full wavelength makes the ambient loop seamless, independent of scroll displacement.
 const PERIOD = 320;
 const waves = [
   { y: 250, amp: 32, width: 1, opacity: 0.9, rate: 1.6, dy: -0.12 },
@@ -39,17 +36,19 @@ export function HeroPattern() {
       if (!frame) frame = requestAnimationFrame(update);
     };
     window.addEventListener('scroll', schedule, { passive: true });
+    reduce.addEventListener('change', schedule);
     schedule();
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
+      reduce.removeEventListener('change', schedule);
     };
   }, []);
 
   return (
     <div ref={root} className="hero-pattern" aria-hidden="true">
       <span className="pattern-plus" />
-      <svg className="pattern-waves" viewBox={`0 0 ${PERIOD * 24} 640`} preserveAspectRatio="xMinYMid slice">
+      <svg className="pattern-waves" viewBox={`0 0 ${PERIOD * 24} 640`} preserveAspectRatio="xMinYMid slice" style={{ '--wave-shift': `-${PERIOD}px` } as CSSProperties}>
         {waves.map(({ y, amp, width, opacity, rate, dy }) => (
           <path key={y} className="pattern-wave" d={wavePath(y, amp)} fill="none" strokeWidth={width} style={{ opacity, '--rate': rate, '--dy': dy } as CSSProperties} />
         ))}

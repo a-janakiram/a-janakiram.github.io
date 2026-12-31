@@ -19,18 +19,17 @@ export const sceneImages = {
   statement: { src: scene("dawn.svg"), alt: "Placeholder image of layered hills at dawn" },
 };
 
-// One illustration per project, shown inside the opened case study (not on the cards). Files live in /public/images,
-// named project-<id>.svg. Replace a file (keep the name, or change the path here) to use your own picture.
+// Case studies use product mockups where available and diagrams for process-focused projects.
 const project = (id: string) => `${import.meta.env.BASE_URL}images/project-${id}.svg`;
 
 export const projectImages: Record<string, { src: string; alt: string }> = {
   "async-pdf": { src: project("async-pdf"), alt: "Illustration: export jobs queue up, run in the cloud and produce a finished PDF" },
-  calculation: { src: project("calculation"), alt: "Illustration: one large batch is split into smaller batches that run side by side and return in order" },
-  replacement: { src: project("replacement"), alt: "Illustration: an old product is matched to the right replacement from a set of candidates" },
-  assets: { src: project("assets"), alt: "Illustration: company assets are tagged and tracked in one online register" },
+  calculation: { src: scene("multi-fan-select.png"), alt: "Fan selection mockup with a batch of operating points and a PDF export" },
+  replacement: { src: scene("fan-finder.png"), alt: "Desktop and mobile mockups comparing replacement fans and energy savings" },
+  assets: { src: scene("project-asset-hub.jpg"), alt: "Asset dashboard mockup showing equipment availability, assignments and recent activity" },
   banking: { src: project("banking"), alt: "Illustration: a change request moves from requirement to live in a secure banking application" },
   payments: { src: project("payments"), alt: "Illustration: payment and identity checks are automated, with less manual work and leaner data" },
-  plotza: { src: project("plotza"), alt: "Illustration: a map of plots with one selected, its contact details, and an admin panel for plots and users" },
+  plotza: { src: scene("plotza.png"), alt: "Plot listings mockup with search filters, property photos and mobile listing details" },
 };
 
 export const experienceImages: Record<string, string> = {

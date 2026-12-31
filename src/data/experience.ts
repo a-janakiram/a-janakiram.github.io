@@ -1,6 +1,6 @@
 export const experience = [
   {
-    role: 'Software Engineer',
+    role: 'Senior Software Engineer',
     company: 'EBM-Papst India Pvt. Ltd.',
     location: 'Chennai',
     detail: 'Building enterprise applications and the cloud services behind them: a replacement-product finder, bulk product calculations, resumable PDF exports, and online asset tracking.',

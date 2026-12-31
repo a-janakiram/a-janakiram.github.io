@@ -4,7 +4,7 @@
 
 I'm a full-stack software engineer based in Chennai, India. I build web applications for people who work with product catalogues, payments, and company assets. A question I often ask is: **What happens to someone's work if the connection drops halfway through?**
 
-I started in industrial engineering and worked in customer operations at Amazon before moving into software development. Today, I build enterprise applications and cloud services at EBM-Papst India.
+I started in industrial engineering and worked in customer operations at Amazon before moving into software development. Today, I'm a Senior Software Engineer at EBM-Papst India, building enterprise applications and cloud services.
 
 ## Results at a glance
 
